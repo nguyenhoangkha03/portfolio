@@ -1,0 +1,61 @@
+Kha STUDIO — THIRD-PARTY ASSET CREDITS
+Prepared: 2026-10-23
+
+Powered by Poly Haven — https://polyhaven.com
+All imported studio models, surface textures and the HDR environment are CC0 1.0.
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Full license text: CC0-1.0.txt
+
+Artist credits:
+Modern Arm Chair 01 — Vibrant Nordic
+https://polyhaven.com/a/modern_arm_chair_01
+Changes: Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified.
+
+Modern Coffee Table 01 — Amin
+https://polyhaven.com/a/modern_coffee_table_01
+Changes: Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified.
+
+Potted Plant 02 — Rico Cilliers
+https://polyhaven.com/a/potted_plant_02
+Changes: Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified.
+
+Desk Lamp Arm 01 — Yann Kervran, Kuutti Siitonen
+https://polyhaven.com/a/desk_lamp_arm_01
+Changes: Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified.
+
+Classic Laptop — Arrangemonk
+https://polyhaven.com/a/classic_laptop
+Changes: Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified.
+
+Sofa 02 — Kirill Sannikov
+https://polyhaven.com/a/sofa_02
+Changes: Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified.
+
+Book Encyclopedia Set 01 — John Malcolm
+https://polyhaven.com/a/book_encyclopedia_set_01
+Changes: Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified.
+
+Ceramic Vase 03 — James Ray Cock
+https://polyhaven.com/a/ceramic_vase_03
+Changes: Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified.
+
+Wood Floor — Dimitrios Savva
+https://polyhaven.com/a/wood_floor
+Changes: Diffuse, normal and roughness maps converted to WebP; wood floor also has a 1K mobile variant.
+
+Plastered Wall 04 — Rob Tuytel
+https://polyhaven.com/a/plastered_wall_04
+Changes: Diffuse, normal and roughness maps converted to WebP; wood floor also has a 1K mobile variant.
+
+Wood Table 001 — Dimitrios Savva, Rico Cilliers
+https://polyhaven.com/a/wood_table_001
+Changes: Diffuse, normal and roughness maps converted to WebP; wood floor also has a 1K mobile variant.
+
+Venice Sunset — Greg Zaal
+https://polyhaven.com/a/venice_sunset
+Changes: Resized/recompressed maps. HDRI 1K for environment; tonemapped panorama cropped/resized for window backdrop.
+
+The room composition, architectural geometry and scroll-camera route are custom integrations.
+Project screenshots and portfolio content are from the original user-provided source.
+No code or model assets from Bruno Simon or unrelated portfolio repositories are included.
+Assets are served locally. No live third-party asset API or remote CDN is required.

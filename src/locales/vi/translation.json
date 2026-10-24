@@ -1,6 +1,6 @@
 {
   "personal": {
-    "name": "Kha (Akaisui)",
+    "name": "Kha",
     "title": "Kỹ sư phần mềm",
     "location": "Cần Thơ, Việt Nam",
     "email": "nhoangkha03@gmail.com",
@@ -24,7 +24,8 @@
     "about": "Giới thiệu",
     "projects": "Dự án",
     "experience": "Kinh nghiệm",
-    "contact": "Liên hệ"
+    "contact": "Liên hệ",
+    "studio": "Studio"
   },
   "hero": {
     "hello": "Xin chào!",
@@ -331,7 +332,7 @@
       "id": 1,
       "title": "Nebula Study - Nền tảng Học tập AI",
       "description": "Một nền tảng giáo dục tích hợp AI toàn diện với 7 công cụ chuyên biệt giúp tối ưu hóa hiệu quả học tập. Hệ thống bao gồm Flashcard tự động với Spaced Repetition, giải bài tập từng bước, luyện đề thi tự động và tóm tắt tài liệu bằng AI dành cho học sinh, sinh viên và người đi làm.",
-      "image": "/nebula-study.png",
+      "image": "/nebula-study.webp",
       "technologies": [
         "Next.js",
         "Node.js",
@@ -358,7 +359,7 @@
       "id": 2,
       "title": "Cửa hàng thương mại điện tử đồ cầu lông",
       "description": "Một nền tảng thương mại điện tử full-stack chuyên về thiết bị cầu lông với trợ lý mua sắm được hỗ trợ bởi AI, xử lý thanh toán an toàn và bảng điều khiển quản trị toàn diện để quản lý sản phẩm và đơn đặt hàng.",
-      "image": "/ecommerce.png",
+      "image": "/ecommerce.webp",
       "technologies": [
         "React",
         "TypeScript",
@@ -395,7 +396,7 @@
       "id": 3,
       "title": "Hệ thống Quản lý Bệnh viện (HMS)",
       "description": "Một giải pháp quản lý bệnh viện full-stack toàn diện được thiết kế để tối ưu hóa quy trình vận hành y tế. Hệ thống bao gồm phân quyền người dùng (RBAC) chặt chẽ, quản lý bệnh nhân và bác sĩ, đặt lịch khám, hồ sơ bệnh án, hóa đơn và cập nhật thời gian thực giúp nâng cao hiệu quả làm việc nội bộ.",
-      "image": "/hospital-management.png",
+      "image": "/hospital-management.webp",
       "technologies": [
         "Next.js 14",
         "Node.js",
@@ -424,7 +425,7 @@
       "id": 4,
       "title": "Hệ Thống Quản Lý Hợp Đồng",
       "description": "Nền tảng quản lý hợp đồng doanh nghiệp full-stack với quy trình tự động hóa, phân quyền theo vai trò, tạo tài liệu và phân tích thời gian thực được xây dựng bằng Laravel và Filament.",
-      "image": "/contract.png",
+      "image": "/contract.webp",
       "technologies": [
         "Laravel 11",
         "PHP 8.2",
@@ -460,7 +461,7 @@
       "id": 5,
       "title": "Hệ thống quản lý sửa chữa ô tô",
       "description": "Một nền tảng quản lý sửa chữa ô tô full-stack toàn diện với đặt lịch hẹn thời gian thực, theo dõi dịch vụ và hệ thống quản lý khách hàng cho các cửa hàng sửa chữa ô tô.",
-      "image": "/car-repair.png",
+      "image": "/car-repair.webp",
       "technologies": [
         "React",
         "Next.js",
@@ -492,7 +493,7 @@
       "id": 6,
       "title": "TikTok Clone",
       "description": "Một nền tảng chia sẻ video ngắn full-stack với livestream WebRTC, tin nhắn thời gian thực, hệ thống gợi ý thông minh và các tính năng tương tác mạng xã hội hoàn chỉnh.",
-      "image": "/tiktok-clone.png",
+      "image": "/tiktok-clone.webp",
       "technologies": [
         "Laravel",
         "Alpine.js",
@@ -520,7 +521,7 @@
       "id": 7,
       "title": "Ứng dụng thời tiết",
       "description": "Một ứng dụng thời tiết đẹp và đáp ứng với dữ liệu thời tiết thời gian thực, thiết kế glassmorphism hiện đại và giao diện người dùng trực quan để kiểm tra điều kiện thời tiết trên toàn thế giới.",
-      "image": "/weather-app.png",
+      "image": "/weather-app.webp",
       "technologies": [
         "React",
         "TypeScript",
@@ -545,7 +546,7 @@
       "id": 8,
       "title": "Minimal Zen - Ứng dụng Todo",
       "description": "Ứng dụng quản lý công việc theo triết lý tối giản Nhật Bản, được xây dựng bằng React với thiết kế Neumorphism, mang đến trải nghiệm yên bình và năng suất có ý thức.",
-      "image": "/todo-app.png",
+      "image": "/todo-app.webp",
       "technologies": [
         "React",
         "CSS3",
@@ -577,7 +578,7 @@
       "id": 9,
       "title": "TaskFlow Pro - Bảng Kanban",
       "description": "Một ứng dụng quản lý dự án Kanban hiện đại được xây dựng bằng React, có thiết kế glassmorphism, kéo và thả mượt mà, chế độ tối/sáng và hiệu ứng hoạt hình đẹp mắt.",
-      "image": "/kanban-board.png",
+      "image": "/kanban-board.webp",
       "technologies": [
         "React",
         "Tailwind CSS",

@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useMemo } from 'react';
 
 const useTilt = (options = {}) => {
   const ref = useRef(null);
@@ -15,7 +15,8 @@ const useTilt = (options = {}) => {
     easing: "cubic-bezier(.03,.98,.52,.99)",
   };
   
-  const settings = { ...defaultOptions, ...options };
+  const { reverse, max, perspective, scale, speed, transition, axis, reset, easing } = { ...defaultOptions, ...options };
+  const settings = useMemo(() => ({ reverse, max, perspective, scale, speed, transition, axis, reset, easing }), [reverse, max, perspective, scale, speed, transition, axis, reset, easing]);
 
   useEffect(() => {
     const element = ref.current;

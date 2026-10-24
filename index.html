@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +7,17 @@
         <link rel="icon" type="image/x-icon" href="/icon.ico" />
         <link rel="canonical" href="https://akaisui.vercel.app/" />
 
-        <title>Nguyen Hoang Kha | Full Stack Software Engineer — Portfolio</title>
-        <meta name="description" content="Nguyen Hoang Kha — Full Stack Software Engineer based in Vietnam. Explore projects including AI platforms, e-commerce, hospital management systems built with React, Next.js, Node.js & more." />
-        <meta name="keywords" content="Nguyen Hoang Kha, Akaisui, Software Engineer, Full Stack Developer, Web Developer, Portfolio, React, Next.js, Node.js, TypeScript, Vietnam" />
-        <meta name="author" content="Nguyen Hoang Kha" />
+        <title>Kha | Software Engineer — Beyond Ordinary</title>
+        <meta name="description" content="Kha — Full stack software engineer in Vietnam. Explore a spatial portfolio of considered digital products, AI platforms, and dependable software systems." />
+        <meta name="keywords" content="Kha, Nguyen Hoang Kha, Software Engineer, Full Stack Developer, Portfolio, React, Next.js, Node.js, TypeScript, Vietnam" />
+        <meta name="author" content="Kha" />
+        <script>
+            try {
+                const appearance = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+                document.documentElement.className = appearance;
+                document.documentElement.style.colorScheme = appearance;
+            } catch { /* The initial dark appearance remains available. */ }
+        </script>
 
         <!-- Hreflang for i18n -->
         <link rel="alternate" hreflang="en" href="https://akaisui.vercel.app/" />
@@ -20,36 +27,33 @@
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://akaisui.vercel.app/" />
-        <meta property="og:title" content="Nguyen Hoang Kha | Full Stack Software Engineer — Portfolio" />
+        <meta property="og:title" content="Kha | Software Engineer — Beyond Ordinary" />
         <meta property="og:description" content="Explore my projects and experience as a Full Stack Software Engineer building scalable applications across web, backend, and modern technology stacks." />
         <meta property="og:image" content="https://akaisui.vercel.app/avatar.jpg" />
         <meta property="og:image:width" content="800" />
         <meta property="og:image:height" content="800" />
-        <meta property="og:image:alt" content="Nguyen Hoang Kha — Software Engineer profile photo" />
+        <meta property="og:image:alt" content="Kha — Software Engineer profile photo" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:locale:alternate" content="vi_VN" />
-        <meta property="og:site_name" content="Akaisui Portfolio" />
+        <meta property="og:site_name" content="Kha Portfolio" />
 
         <!-- Twitter -->
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://akaisui.vercel.app/" />
-        <meta name="twitter:title" content="Nguyen Hoang Kha | Full Stack Software Engineer — Portfolio" />
+        <meta name="twitter:title" content="Kha | Software Engineer — Beyond Ordinary" />
         <meta name="twitter:description" content="Explore my projects and experience as a Full Stack Software Engineer building scalable applications across web, backend, and modern technology stacks." />
         <meta name="twitter:image" content="https://akaisui.vercel.app/avatar.jpg" />
-        <meta name="twitter:image:alt" content="Nguyen Hoang Kha — Software Engineer profile photo" />
+        <meta name="twitter:image:alt" content="Kha — Software Engineer profile photo" />
+        <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
-        <!-- Preconnect to Google Fonts for performance -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
         <!-- Structured Data: Person -->
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "Person",
-            "name": "Nguyen Hoang Kha",
-            "alternateName": "Akaisui",
+            "name": "Kha",
+            "alternateName": "Nguyen Hoang Kha",
             "url": "https://akaisui.vercel.app",
             "image": "https://akaisui.vercel.app/avatar.jpg",
             "jobTitle": "Full Stack Software Engineer",
@@ -83,20 +87,19 @@
         {
             "@context": "https://schema.org",
             "@type": "WebSite",
-            "name": "Akaisui Portfolio",
+            "name": "Kha Portfolio",
             "url": "https://akaisui.vercel.app",
-            "description": "Professional portfolio of Nguyen Hoang Kha, a Full Stack Software Engineer based in Vietnam.",
+            "description": "Spatial portfolio of Kha, a Full Stack Software Engineer based in Vietnam.",
             "author": {
                 "@type": "Person",
-                "name": "Nguyen Hoang Kha"
+                "name": "Kha"
             },
             "inLanguage": ["en", "vi"]
         }
         </script>
     </head>
     <body>
-        <!-- Skip Navigation for Accessibility -->
-        <a href="#main-content" class="skip-nav">Skip to main content</a>
+        <noscript><p style="padding:40px;font-family:sans-serif">Kha — Full Stack Software Engineer. Please enable JavaScript to explore this portfolio, or contact <a href="mailto:nhoangkha03@gmail.com">nhoangkha03@gmail.com</a>.</p></noscript>
         <div id="root"></div>
         <script type="module" src="/src/main.jsx"></script>
     </body>

@@ -1,6 +1,6 @@
 {
   "personal": {
-    "name": "Kha (Akaisui)",
+    "name": "Kha",
     "title": "Software Engineer",
     "location": "Can Tho, Viet Nam",
     "email": "nhoangkha03@gmail.com",
@@ -24,7 +24,8 @@
     "about": "About",
     "projects": "Projects",
     "experience": "Experience",
-    "contact": "Contact"
+    "contact": "Contact",
+    "studio": "Studio"
   },
   "hero": {
     "hello": "Hello!",
@@ -331,7 +332,7 @@
       "id": 1,
       "title": "Nebula Study - AI Learning Platform",
       "description": "A comprehensive AI-powered educational platform featuring 7 specialized tools to enhance learning efficiency. It includes AI-generated flashcards with spaced repetition, step-by-step problem solvers, automated exam practice, and AI-driven summarization for students and professionals.",
-      "image": "/nebula-study.png",
+      "image": "/nebula-study.webp",
       "technologies": [
         "Next.js",
         "Node.js",
@@ -358,7 +359,7 @@
       "id": 2,
       "title": "Badminton Shop E-commerce",
       "description": "A full-stack e-commerce platform specialized in badminton equipment with AI-powered shopping assistant,secure payment processing, and comprehensive admin dashboard for managing products and orders.",
-      "image": "/ecommerce.png",
+      "image": "/ecommerce.webp",
       "technologies": [
         "React",
         "TypeScript",
@@ -395,7 +396,7 @@
       "id": 3,
       "title": "Hospital Management System (HMS)",
       "description": "A comprehensive, full-stack hospital management solution designed to streamline healthcare operations. It features a robust role-based access control system (RBAC), patient and doctor management, appointment scheduling, medical records, billing, and real-time updates for efficient hospital internal workflows.",
-      "image": "/hospital-management.png",
+      "image": "/hospital-management.webp",
       "technologies": [
         "Next.js 14",
         "Node.js",
@@ -424,7 +425,7 @@
       "id": 4,
       "title": "Contract Management System",
       "description": "A full-stack enterprise contract management platform with automated workflows, role-based permissions, document generation, and real-time analytics built with Laravel and Filament.",
-      "image": "/contract.png",
+      "image": "/contract.webp",
       "technologies": [
         "Laravel 11",
         "PHP 8.2",
@@ -460,7 +461,7 @@
       "id": 5,
       "title": "Car Repair Management System",
       "description": "A comprehensive full-stack car repair management platform with real-time appointment booking, service tracking, and customer management system for automotive repair shops.",
-      "image": "/car-repair.png",
+      "image": "/car-repair.webp",
       "technologies": [
         "React",
         "Next.js",
@@ -492,7 +493,7 @@
       "id": 6,
       "title": "TikTok Clone",
       "description": "A full-stack short video sharing platform with WebRTC livestream, real-time messaging, intelligent recommendation system, and complete social media interaction features.",
-      "image": "/tiktok-clone.png",
+      "image": "/tiktok-clone.webp",
       "technologies": [
         "Laravel",
         "Alpine.js",
@@ -520,7 +521,7 @@
       "id": 7,
       "title": "Weather App",
       "description": "A beautiful and responsive weather application with real-time weather data, modern glass morphism design, and intuitive user interface for checking weather conditions worldwide.",
-      "image": "/weather-app.png",
+      "image": "/weather-app.webp",
       "technologies": [
         "React",
         "TypeScript",
@@ -545,7 +546,7 @@
       "id": 8,
       "title": "Minimal Zen - Todo App",
       "description": "A mindful task management app built with React, featuring Japanese Minimalism and Neumorphism design philosophy for peaceful and conscious productivity.",
-      "image": "/todo-app.png",
+      "image": "/todo-app.webp",
       "technologies": [
         "React",
         "CSS3",
@@ -577,7 +578,7 @@
       "id": 9,
       "title": "TaskFlow Pro - Kanban Board",
       "description": "A modern Kanban project management app built with React, featuring glassmorphism design, smooth drag & drop, dark/light mode, and beautiful animation effects.",
-      "image": "/kanban-board.png",
+      "image": "/kanban-board.webp",
       "technologies": [
         "React",
         "Tailwind CSS",

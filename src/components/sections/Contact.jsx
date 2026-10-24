@@ -1,466 +1,232 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import emailjs from "@emailjs/browser";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Send,
-  MessageCircle,
-  Github,
-  Facebook,
-  Twitter,
-  CheckCircle,
-  AlertCircle,
-} from "lucide-react";
-import { SiZalo } from "react-icons/si";
+import { ArrowUpRight, Check, Copy, Github, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import Card from "../ui/Card";
-import Button from "../ui/Button";
-
-const Contact = () => {
+import Reveal from "../ui/Reveal";
+export default function Contact() {
   const { t } = useTranslation();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null);
   const personal = t("personal", { returnObjects: true });
   const social = t("social", { returnObjects: true });
-
+  const [status, setStatus] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const timer = useRef();
   const {
     register,
     handleSubmit,
-    formState: { errors },
     reset,
+    formState: { errors, isSubmitting },
   } = useForm();
-
-  const onSubmit = async (data) => {
-    setIsSubmitting(true);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const copyEmail = async () => {
     try {
-      // Gửi email thông qua EmailJS
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        {
-          first_name: data.first_name,
-          last_name: data.last_name,
-          user_email: data.user_email,
-          subject: data.subject,
-          message: data.message,
-        },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
-
-      console.log("Email sent successfully!");
-      setSubmitStatus("success");
-      reset();
-    } catch (error) {
-      console.error("Failed to send email:", error);
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus(null), 5000);
+      await navigator.clipboard.writeText(personal.email);
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setStatus("copyError");
     }
   };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
+  const submit = async (data) => {
+    setStatus(null);
+    try {
+      const service = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+      if (!service || !template || !publicKey)
+        throw new Error("Email service is not configured");
+      await emailjs.send(service, template, data, publicKey);
+      setStatus("success");
+      reset();
+    } catch {
+      setStatus("error");
+    }
   };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
-
-  const contactMethods = [
+  const fields = [
+    { name: "first_name", label: "firstname", autoComplete: "given-name" },
+    { name: "last_name", label: "lastname", autoComplete: "family-name" },
     {
-      icon: Mail,
-      title: t("contact_section.email"),
-      value: personal.email,
-      href: `mailto:${personal.email}`,
-      color: "text-blue-600 dark:text-blue-400",
+      name: "user_email",
+      label: "email",
+      type: "email",
+      autoComplete: "email",
     },
-    {
-      icon: Phone,
-      title: t("contact_section.phone"),
-      value: personal.phone,
-      href: `tel:${personal.phone}`,
-      color: "text-green-600 dark:text-green-400",
-    },
-    {
-      icon: MapPin,
-      title: t("contact_section.location"),
-      value: personal.location,
-      href: `https://maps.google.com?q=${encodeURIComponent(
-        personal.location
-      )}`,
-      color: "text-red-600 dark:text-red-400",
-    },
+    { name: "subject", label: "subject", autoComplete: "off" },
   ];
-
-  const socialLinks = [
-    {
-      icon: Github,
-      name: "GitHub",
-      url: social.github,
-      color: "hover:text-gray-900 dark:hover:text-white",
-    },
-    {
-      icon: SiZalo,
-      name: "Zalo",
-      url: social.zalo,
-      color: "hover:text-blue-500",
-    },
-    {
-      icon: Facebook,
-      name: "Facebook",
-      url: social.facebook,
-      color: "hover:text-blue-400",
-    },
-  ];
-
   return (
-    <section id="contact" className="py-20 bg-white dark:bg-gray-900">
-      <div className="section-container">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <motion.div
-            className="text-center mb-16"
-            variants={itemVariants}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-              {t("contact_section.title")}{" "}
-              <span className="gradient-text">
-                {t("contact_section.highlight")}
-              </span>
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              {t("contact_section.subtitle")}
-            </p>
-          </motion.div>
-
-          <div className="grid lg:grid-cols-2 gap-12">
-            <motion.div variants={itemVariants}>
-              <Card>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                  {t("contact_section.form_title")}
-                </h3>
-
-                {submitStatus && (
-                  <motion.div
-                    className={`mb-6 p-4 rounded-lg flex items-center ${submitStatus === "success"
-                        ? "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200"
-                        : "bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200"
-                      }`}
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                  >
-                    {submitStatus === "success" ? (
-                      <>
-                        <CheckCircle
-                          size={20}
-                          className="mr-2"
-                        />
-                        {t(
-                          "contact_section.form_success"
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        <AlertCircle
-                          size={20}
-                          className="mr-2"
-                        />
-                        {t(
-                          "contact_section.form_error"
-                        )}
-                      </>
-                    )}
-                  </motion.div>
-                )}
-
-                <form
-                  onSubmit={handleSubmit(onSubmit)}
-                  className="space-y-6"
-                >
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
-                        {t(
-                          "contact_section.form_firstname"
-                        )}{" "}
-                        *
-                      </label>
-                      <input
-                        {...register("first_name", {
-                          required: t(
-                            "contact_section.form_firstname_error"
-                          ),
-                        })}
-                        className={`w-full px-4 py-3 rounded-xl border cursor-target transition-all duration-300 ${errors.first_name
-                            ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                            : "border-gray-200 dark:border-gray-700/60 focus:border-sky-400 dark:focus:border-sky-500 focus:ring-sky-400/20 dark:focus:ring-sky-500/15"
-                          } bg-white/60 dark:bg-gray-800/45 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-4`}
-                        placeholder={t(
-                          "contact_section.form_firstname_placeholder"
-                        )}
-                      />
-                      {errors.first_name && (
-                        <p className="text-red-500 text-sm mt-1">
-                          {errors.first_name.message}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
-                        {t(
-                          "contact_section.form_lastname"
-                        )}{" "}
-                        *
-                      </label>
-                      <input
-                        {...register("last_name", {
-                          required: t(
-                            "contact_section.form_lastname_error"
-                          ),
-                        })}
-                        className={`w-full px-4 py-3 rounded-xl border cursor-target transition-all duration-300 ${errors.last_name
-                            ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                            : "border-gray-200 dark:border-gray-700/60 focus:border-sky-400 dark:focus:border-sky-500 focus:ring-sky-400/20 dark:focus:ring-sky-500/15"
-                          } bg-white/60 dark:bg-gray-800/45 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-4`}
-                        placeholder={t(
-                          "contact_section.form_lastname_placeholder"
-                        )}
-                      />
-                      {errors.last_name && (
-                        <p className="text-red-500 text-sm mt-1">
-                          {errors.last_name.message}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
-                      {t("contact_section.form_email")} *
-                    </label>
-                    <input
-                      type="email"
-                      {...register("user_email", {
-                        required: t(
-                          "contact_section.form_email_error"
-                        ),
-                        pattern: {
-                          value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                          message: t(
-                            "contact_section.form_email_invalid"
-                          ),
-                        },
-                      })}
-                      className={`w-full px-4 py-3 rounded-xl border cursor-target transition-all duration-300 ${errors.user_email
-                          ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                          : "border-gray-200 dark:border-gray-700/60 focus:border-sky-400 dark:focus:border-sky-500 focus:ring-sky-400/20 dark:focus:ring-sky-500/15"
-                        } bg-white/60 dark:bg-gray-800/45 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-4`}
-                      placeholder="john.doe@example.com"
-                    />
-                    {errors.user_email && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.user_email.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
-                      {t("contact_section.form_subject")}{" "}
-                      *
-                    </label>
-                    <input
-                      {...register("subject", {
-                        required: t(
-                          "contact_section.form_subject_error"
-                        ),
-                      })}
-                      className={`w-full px-4 py-3 rounded-xl border cursor-target transition-all duration-300 ${errors.subject
-                          ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                          : "border-gray-250 dark:border-gray-700/60 focus:border-sky-400 dark:focus:border-sky-500 focus:ring-sky-400/20 dark:focus:ring-sky-500/15"
-                        } bg-white/60 dark:bg-gray-800/45 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-4`}
-                      placeholder={t(
-                        "contact_section.form_subject_placeholder"
-                      )}
-                    />
-                    {errors.subject && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.subject.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
-                      {t("contact_section.form_message")}{" "}
-                      *
-                    </label>
-                    <textarea
-                      rows="5"
-                      {...register("message", {
-                        required: t(
-                          "contact_section.form_message_error"
-                        ),
-                        minLength: {
-                          value: 10,
-                          message: t(
-                            "contact_section.form_message_minlength"
-                          ),
-                        },
-                      })}
-                      className={`w-full px-4 py-3 rounded-xl border cursor-target transition-all duration-300 ${errors.message
-                          ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                          : "border-gray-250 dark:border-gray-700/60 focus:border-sky-400 dark:focus:border-sky-500 focus:ring-sky-400/20 dark:focus:ring-sky-500/15"
-                        } bg-white/60 dark:bg-gray-800/45 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-4 resize-none`}
-                      placeholder={t(
-                        "contact_section.form_message_placeholder"
-                      )}
-                    />
-                    {errors.message && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.message.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <Button
-                    type="submit"
-                    variant="glowing"
-                    size="lg"
-                    disabled={isSubmitting}
-                    className="w-full"
-                  >
-                    {isSubmitting ? (
-                      <div className="flex items-center">
-                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                        {t(
-                          "contact_section.form_sending"
-                        )}
-                      </div>
-                    ) : (
-                      <>
-                        <Send
-                          size={18}
-                          className="mr-2"
-                        />
-                        {t(
-                          "contact_section.form_send_message"
-                        )}
-                      </>
-                    )}
-                  </Button>
-                </form>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              className="space-y-8"
-              variants={itemVariants}
+    <section
+      id="contact"
+      className="contact chapter section-shell"
+      data-scene-step="9"
+      aria-labelledby="contact-title"
+    >
+      <div className="section-rule">
+        <span className="eyebrow">{t("kael.contactLabel")}</span>
+        <span className="mono">04 — 04</span>
+      </div>
+      <Reveal className="contact-heading">
+        <span className="contact-star" aria-hidden="true">
+          ✳
+        </span>
+        <h2 id="contact-title">
+          {t("kael.contactLine1")}
+          <br />
+          <em>{t("kael.contactLine2")}</em>
+        </h2>
+        <p>{t("kael.contactDescription")}</p>
+      </Reveal>
+      <div className="contact-layout">
+        <Reveal className="contact-direct">
+          <p className="eyebrow">{t("kael.sayHello")}</p>
+          <div className="email-row">
+            <a className="contact-email" href={`mailto:${personal.email}`}>
+              {personal.email}
+              <ArrowUpRight size={24} />
+            </a>
+            <button
+              className="icon-button copy-button"
+              onClick={copyEmail}
+              aria-label={t(copied ? "kael.copied" : "kael.copyEmail")}
             >
-              <Card>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                  {t("contact_section.contact_info")}
-                </h3>
-
-                <div className="space-y-6">
-                  {contactMethods.map((method, index) => {
-                    const IconComponent = method.icon;
-                    const isExternalLink = method.href.startsWith("https://");
-                    return (
-                      <motion.a
-                        key={index}
-                        href={method.href}
-                        target={
-                          isExternalLink
-                            ? "_blank"
-                            : undefined
-                        }
-                        rel={
-                          isExternalLink
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        aria-label={`${method.title}: ${method.value}`}
-                        className="flex items-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 group"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        <div
-                          className={`p-3 rounded-full bg-white dark:bg-gray-900 mr-4 ${method.color} group-hover:scale-110 transition-transform duration-200`}
-                        >
-                          <IconComponent size={24} />
-                        </div>
-                        <div>
-                          <h4 className="font-semibold text-gray-900 dark:text-white">
-                            {method.title}
-                          </h4>
-                          <p className="text-gray-600 dark:text-gray-400">
-                            {method.value}
-                          </p>
-                        </div>
-                      </motion.a>
-                    );
-                  })}
-                </div>
-              </Card>
-
-              <Card>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                  {t("contact_section.follow_me")}
-                </h3>
-
-                <div className="flex space-x-6">
-                  {socialLinks.map((social, index) => {
-                    const IconComponent = social.icon;
-                    return (
-                      <motion.a
-                        key={index}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`p-4 bg-gray-100 dark:bg-gray-800 rounded-xl text-gray-600 dark:text-gray-400 ${social.color} transition-all duration-200 hover:scale-110`}
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <IconComponent size={24} />
-                      </motion.a>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-6 p-4 bg-gradient-to-r from-primary-50 to-accent-50 dark:from-primary-900/20 dark:to-accent-900/20 rounded-lg">
-                  <p className="text-gray-700 dark:text-gray-300 text-sm text-center">
-                    {t("contact_section.response_time")}
-                  </p>
-                </div>
-              </Card>
-            </motion.div>
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+            </button>
+            <span className="sr-only" role="status">
+              {copied ? t("kael.copied") : ""}
+            </span>
           </div>
-        </motion.div>
+          <p className="mono">
+            {personal.location}
+            <br />
+            <a href={`tel:${personal.phone.replace(/\s/g, "")}`}>
+              {personal.phone}
+            </a>
+          </p>
+          <div className="contact-socials">
+            <a href={social.github} target="_blank" rel="noopener noreferrer">
+              <Github size={16} />
+              GitHub
+              <ArrowUpRight size={15} />
+            </a>
+            <a href={social.zalo} target="_blank" rel="noopener noreferrer">
+              Zalo
+              <ArrowUpRight size={15} />
+            </a>
+            <a href={social.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <a className="text-link" href={personal.resume} download>
+            {t("kael.resume")}
+            <ArrowUpRight size={17} />
+          </a>
+        </Reveal>
+        <Reveal className="contact-form">
+          <div className="form-title">
+            <h3>{t("kael.formTitle")}</h3>
+            <span className="accent">↗</span>
+          </div>
+          <form onSubmit={handleSubmit(submit)} noValidate>
+            <div className="form-grid">
+              {fields.map((field) => (
+                <div className="form-field" key={field.name}>
+                  <label htmlFor={`contact-${field.name}`}>
+                    {t(`contact_section.form_${field.label}`)}{" "}
+                    <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id={`contact-${field.name}`}
+                    type={field.type || "text"}
+                    autoComplete={field.autoComplete}
+                    aria-required="true"
+                    aria-invalid={Boolean(errors[field.name])}
+                    aria-describedby={
+                      errors[field.name] ? `${field.name}-error` : undefined
+                    }
+                    {...register(field.name, {
+                      setValueAs: (value) => value.trim(),
+                      required: t(`contact_section.form_${field.label}_error`),
+                      ...(field.type === "email"
+                        ? {
+                            pattern: {
+                              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                              message: t("contact_section.form_email_invalid"),
+                            },
+                          }
+                        : {}),
+                    })}
+                  />
+                  {errors[field.name] && (
+                    <p id={`${field.name}-error`} className="field-error">
+                      {errors[field.name].message}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="form-field">
+              <label htmlFor="contact-message">
+                {t("contact_section.form_message")}{" "}
+                <span aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                aria-required="true"
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? "message-error" : undefined}
+                {...register("message", {
+                  setValueAs: (value) => value.trim(),
+                  required: t("contact_section.form_message_error"),
+                  minLength: {
+                    value: 10,
+                    message: t("contact_section.form_message_minlength"),
+                  },
+                })}
+                placeholder={t("contact_section.form_message_placeholder")}
+              />
+              {errors.message && (
+                <p id="message-error" className="field-error">
+                  {errors.message.message}
+                </p>
+              )}
+            </div>
+            <div className="form-bottom">
+              <span className="mono">{t("kael.formNote")}</span>
+              <button
+                type="submit"
+                className="button button-primary"
+                disabled={isSubmitting}
+              >
+                {t(isSubmitting ? "kael.sending" : "kael.send")}
+                <span>
+                  <Send size={16} />
+                </span>
+              </button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              {status && (
+                <p className={`form-status ${status}`}>
+                  {t(
+                    status === "copyError"
+                      ? "kael.copyError"
+                      : `contact_section.form_${status}`,
+                  )}
+                  {status === "error" && (
+                    <>
+                      {" "}
+                      <a href={`mailto:${personal.email}`}>
+                        {t("kael.emailAlternative")}
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
+            </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

@@ -1,0 +1,321 @@
+{
+  "prepared_date": "2026-10-23",
+  "library": "Poly Haven",
+  "license_url": "https://polyhaven.com/license",
+  "entries": [
+    {
+      "id": "modern_arm_chair_01",
+      "name": "Modern Arm Chair 01",
+      "authors": {
+        "Vibrant Nordic": "All"
+      },
+      "source": "https://polyhaven.com/a/modern_arm_chair_01",
+      "license": "CC0-1.0",
+      "desktop_file": "modern_arm_chair_01.glb",
+      "mobile_file": "mobile/modern_arm_chair_01.glb",
+      "desktop_bytes": 526480,
+      "mobile_bytes": 196812,
+      "triangles": 8916,
+      "changes": "Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified."
+    },
+    {
+      "id": "modern_coffee_table_01",
+      "name": "Modern Coffee Table 01",
+      "authors": {
+        "Amin": "All"
+      },
+      "source": "https://polyhaven.com/a/modern_coffee_table_01",
+      "license": "CC0-1.0",
+      "desktop_file": "modern_coffee_table_01.glb",
+      "mobile_file": "mobile/modern_coffee_table_01.glb",
+      "desktop_bytes": 290200,
+      "mobile_bytes": 101448,
+      "triangles": 4504,
+      "changes": "Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified."
+    },
+    {
+      "id": "potted_plant_02",
+      "name": "Potted Plant 02",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "source": "https://polyhaven.com/a/potted_plant_02",
+      "license": "CC0-1.0",
+      "desktop_file": "potted_plant_02.glb",
+      "mobile_file": "mobile/potted_plant_02.glb",
+      "desktop_bytes": 841788,
+      "mobile_bytes": 404940,
+      "triangles": 21033,
+      "changes": "Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified."
+    },
+    {
+      "id": "desk_lamp_arm_01",
+      "name": "Desk Lamp Arm 01",
+      "authors": {
+        "Yann Kervran": "Rigging",
+        "Kuutti Siitonen": "Modeling & texturing"
+      },
+      "source": "https://polyhaven.com/a/desk_lamp_arm_01",
+      "license": "CC0-1.0",
+      "desktop_file": "desk_lamp_arm_01.glb",
+      "mobile_file": "mobile/desk_lamp_arm_01.glb",
+      "desktop_bytes": 748616,
+      "mobile_bytes": 379352,
+      "triangles": 24102,
+      "changes": "Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified."
+    },
+    {
+      "id": "classic_laptop",
+      "name": "Classic Laptop",
+      "authors": {
+        "Arrangemonk": "All"
+      },
+      "source": "https://polyhaven.com/a/classic_laptop",
+      "license": "CC0-1.0",
+      "desktop_file": "classic_laptop.glb",
+      "mobile_file": "mobile/classic_laptop.glb",
+      "desktop_bytes": 468108,
+      "mobile_bytes": 279620,
+      "triangles": 14450,
+      "changes": "Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified."
+    },
+    {
+      "id": "sofa_02",
+      "name": "Sofa 02",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "source": "https://polyhaven.com/a/sofa_02",
+      "license": "CC0-1.0",
+      "desktop_file": "sofa_02.glb",
+      "mobile_file": "mobile/sofa_02.glb",
+      "desktop_bytes": 255068,
+      "mobile_bytes": 101712,
+      "triangles": 2728,
+      "changes": "Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified."
+    },
+    {
+      "id": "book_encyclopedia_set_01",
+      "name": "Book Encyclopedia Set 01",
+      "authors": {
+        "John Malcolm": "All"
+      },
+      "source": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "license": "CC0-1.0",
+      "desktop_file": "book_encyclopedia_set_01.glb",
+      "mobile_file": "mobile/book_encyclopedia_set_01.glb",
+      "desktop_bytes": 651428,
+      "mobile_bytes": 438580,
+      "triangles": 25202,
+      "changes": "Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified."
+    },
+    {
+      "id": "ceramic_vase_03",
+      "name": "Ceramic Vase 03",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/ceramic_vase_03",
+      "license": "CC0-1.0",
+      "desktop_file": "ceramic_vase_03.glb",
+      "mobile_file": "mobile/ceramic_vase_03.glb",
+      "desktop_bytes": 408180,
+      "mobile_bytes": 120804,
+      "triangles": 3340,
+      "changes": "Geometry deduplication, welding, flattening, material-based joining, meshopt compression; WebP 1024px desktop / 512px mobile. Plant, books and vase additionally simplified."
+    },
+    {
+      "id": "wood_floor",
+      "name": "Wood Floor",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "source": "https://polyhaven.com/a/wood_floor",
+      "license": "CC0-1.0",
+      "changes": "Diffuse, normal and roughness maps converted to WebP; wood floor also has a 1K mobile variant."
+    },
+    {
+      "id": "plastered_wall_04",
+      "name": "Plastered Wall 04",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/plastered_wall_04",
+      "license": "CC0-1.0",
+      "changes": "Diffuse, normal and roughness maps converted to WebP; wood floor also has a 1K mobile variant."
+    },
+    {
+      "id": "wood_table_001",
+      "name": "Wood Table 001",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "source": "https://polyhaven.com/a/wood_table_001",
+      "license": "CC0-1.0",
+      "changes": "Diffuse, normal and roughness maps converted to WebP; wood floor also has a 1K mobile variant."
+    },
+    {
+      "id": "venice_sunset",
+      "name": "Venice Sunset",
+      "authors": {
+        "Greg Zaal": "All"
+      },
+      "source": "https://polyhaven.com/a/venice_sunset",
+      "license": "CC0-1.0",
+      "changes": "Resized/recompressed maps. HDRI 1K for environment; tonemapped panorama cropped/resized for window backdrop."
+    }
+  ],
+  "files": [
+    {
+      "path": "book_encyclopedia_set_01.glb",
+      "bytes": 651428,
+      "sha256": "0d8995dc9d1f98347c70d40320fd2b50336bd64ca9bb94828a65fdfc919d7a35"
+    },
+    {
+      "path": "ceramic_vase_03.glb",
+      "bytes": 408180,
+      "sha256": "273859d3d9e4cdcd286d244b94e9e50f14e2ec8be912d22b6373f39dafe43213"
+    },
+    {
+      "path": "classic_laptop.glb",
+      "bytes": 468108,
+      "sha256": "09b898c8b7ca10406eb3649d02351242f15b265ea487724feb2f43ec8fba1c0b"
+    },
+    {
+      "path": "desk_lamp_arm_01.glb",
+      "bytes": 748616,
+      "sha256": "8399545a451b1a0a2782d61eb185c52991ea89646ce75c2152407376b657e72c"
+    },
+    {
+      "path": "mobile/book_encyclopedia_set_01.glb",
+      "bytes": 438580,
+      "sha256": "fd1702f80d6e040ab73ff3d98f531ea2f3904c23d191269ad702d10afbf00d1d"
+    },
+    {
+      "path": "mobile/ceramic_vase_03.glb",
+      "bytes": 120804,
+      "sha256": "39a0de69862d14f072f498c76cb9353d265d780d438f96ae612b820a85f516fb"
+    },
+    {
+      "path": "mobile/classic_laptop.glb",
+      "bytes": 279620,
+      "sha256": "6b24d3ac282b67aed5296cada3bfd36b66f77276db0bcfbad20317cd7c804652"
+    },
+    {
+      "path": "mobile/desk_lamp_arm_01.glb",
+      "bytes": 379352,
+      "sha256": "7382bed954831a46ea6fa2d7318c39448bb73ed57eef3502c9f8c018f19ad3f0"
+    },
+    {
+      "path": "mobile/modern_arm_chair_01.glb",
+      "bytes": 196812,
+      "sha256": "469815c03b4413e103a3d5adf7252dcc345b7db64d2afe6b836b6b2adeeb73dd"
+    },
+    {
+      "path": "mobile/modern_coffee_table_01.glb",
+      "bytes": 101448,
+      "sha256": "cc9eeb9010e9b989a60562a0104a882f4ef05d2b5903dc6aae065d13cf842634"
+    },
+    {
+      "path": "mobile/potted_plant_02.glb",
+      "bytes": 404940,
+      "sha256": "5b2eb0809919065a09b6de4ab3ac6f068a12a99b4994b39912200d0c4c9d3eda"
+    },
+    {
+      "path": "mobile/sofa_02.glb",
+      "bytes": 101712,
+      "sha256": "e621529b0727fe4129100260b8adb3d45c1e56057c987bb1a89a003c5651a6e2"
+    },
+    {
+      "path": "modern_arm_chair_01.glb",
+      "bytes": 526480,
+      "sha256": "2b76d6093e8cebdd25e810280e0401642eff676d9e9ad47c8b8f0eb8a325c965"
+    },
+    {
+      "path": "modern_coffee_table_01.glb",
+      "bytes": 290200,
+      "sha256": "783e58e4c477d807d6a755b3d76871889e7bc03cc22ce85f030a170695292eab"
+    },
+    {
+      "path": "plastered_wall_04_diff.webp",
+      "bytes": 9624,
+      "sha256": "e9c92377f441c07191570871a1061aa9e25e93a99e440411bfdb17bc88ce4a3f"
+    },
+    {
+      "path": "plastered_wall_04_nor_gl.webp",
+      "bytes": 88742,
+      "sha256": "2646e09a906709a6019b0fb01bf983dbeb6b3d82b9d371c90289bee2836424dc"
+    },
+    {
+      "path": "plastered_wall_04_rough.webp",
+      "bytes": 5766,
+      "sha256": "6a1eaeca9c9ca7c760ff4b6a18954004a6d92ada8e82fcf22a96955fef16f5ec"
+    },
+    {
+      "path": "potted_plant_02.glb",
+      "bytes": 841788,
+      "sha256": "51a70f25c7c8295c7d39eb81f8bb71c11fa699f994d581c6282478b7c504cd3a"
+    },
+    {
+      "path": "sofa_02.glb",
+      "bytes": 255068,
+      "sha256": "2f155104282ac65089af8c2c21e3832fff92cd92daf200cc47fe4fafcfd8d380"
+    },
+    {
+      "path": "venice-view.webp",
+      "bytes": 241528,
+      "sha256": "211871bcfe2459d20e3c8538f42625741745b27bf7ac517d1c84a3616e13d1b0"
+    },
+    {
+      "path": "venice_sunset.hdr",
+      "bytes": 1440400,
+      "sha256": "92fe2b29b1957828fb8925a57633540bbba5bf380d9285ed553443e834249352"
+    },
+    {
+      "path": "wood_floor_diff.webp",
+      "bytes": 720444,
+      "sha256": "c506b769c041cd69c61fb9e09a04a5cdbb2dbc4a459d51f294962edb3d3085d8"
+    },
+    {
+      "path": "wood_floor_mobile_diff.webp",
+      "bytes": 164300,
+      "sha256": "b263fd1b5dd2ed2975cfc952a6476e5d3bc3e0e66a0361f0fcf2e40bc26fbf2f"
+    },
+    {
+      "path": "wood_floor_mobile_nor_gl.webp",
+      "bytes": 102362,
+      "sha256": "9df5e47fd9426bac71d8a7376d09b1966bcd157d9a03873db2e4101dc8c66eb7"
+    },
+    {
+      "path": "wood_floor_mobile_rough.webp",
+      "bytes": 108986,
+      "sha256": "da8a94c57bc1f1d25f29f59f0601cf050371e584854da36defc5ff987567acd9"
+    },
+    {
+      "path": "wood_floor_nor_gl.webp",
+      "bytes": 550694,
+      "sha256": "b45df052e68208b33384a8f0936f27ca82175250acd4a124b4e5495990376f9a"
+    },
+    {
+      "path": "wood_floor_rough.webp",
+      "bytes": 597636,
+      "sha256": "58505adb77526804a524ac5c7a937a3aa2e2501c53f5349da0fd065025e9142a"
+    },
+    {
+      "path": "wood_table_001_diff.webp",
+      "bytes": 162930,
+      "sha256": "ec5b05418371dc166820892c793ab83c9a05a62b97f1742890a858c2f4e91ce0"
+    },
+    {
+      "path": "wood_table_001_nor_gl.webp",
+      "bytes": 49606,
+      "sha256": "ea5498f5a411fd1faac5e48678426fdac94d752c6870daedd855ab33d7113184"
+    },
+    {
+      "path": "wood_table_001_rough.webp",
+      "bytes": 191828,
+      "sha256": "7611684fc6bb23e1536c191bd72916db9cede5422a32197b14a84a1e0a258165"
+    }
+  ]
+}

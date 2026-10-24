@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Card = ({ 
   children, 
@@ -32,7 +32,7 @@ const Card = ({
   const classes = `${baseClasses} ${glassClasses} ${hoverClasses} group cursor-target ${className}`.trim();
   
   return (
-    <motion.div
+    <Motion.div
       className={classes}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -48,7 +48,7 @@ const Card = ({
       <div className="relative z-10">
         {children}
       </div>
-    </motion.div>
+    </Motion.div>
   );
 };
 

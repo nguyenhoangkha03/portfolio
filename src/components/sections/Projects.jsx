@@ -1,308 +1,261 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Github, ExternalLink, Filter } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Github, Plus, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import Card from "../ui/Card";
-import Button from "../ui/Button";
-import useTilt from "../../hooks/useTilt";
-
-const ProjectCard = ({ project, t, itemVariants }) => {
-    const cardRef = useTilt({
-        max: 8,
-        speed: 400,
-        scale: 1.015,
-        perspective: 1000,
-        reset: true,
-        transition: true
-    });
-
-    return (
-        <motion.div
-            variants={itemVariants}
-            layout
-            className="h-full"
+import Reveal from "../ui/Reveal";
+import Tilt from "../ui/Tilt";
+function ProjectLinks({ project }) {
+  const { t } = useTranslation();
+  return (
+    <div className="action-row">
+      {project.links?.live && project.links.live !== "#" && (
+        <a
+          className="button button-primary"
+          href={project.links.live}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-            <div ref={cardRef} className="h-full">
-                <Card
-                    hover={true}
-                    padding="none"
-                    className="h-full overflow-hidden border border-gray-200/50 dark:border-gray-800/40 shadow-md hover:shadow-2xl transition-all duration-300"
-                >
-                    <div className="relative group overflow-hidden">
-                        <img
-                            src={project.image}
-                            alt={`Screenshot of ${project.title} project`}
-                            loading="lazy"
-                            className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4 backdrop-blur-[2px]">
-                            {project.links.live && project.links.live !== "#" && (
-                                <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    href={project.links.live}
-                                    target="_blank"
-                                    className="bg-white text-gray-900 hover:bg-gray-100 p-2.5 rounded-full"
-                                >
-                                    <ExternalLink size={16} />
-                                </Button>
-                            )}
-                            {project.links.github && (
-                                <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    href={project.links.github}
-                                    target="_blank"
-                                    className="bg-white text-gray-900 hover:bg-gray-100 p-2.5 rounded-full"
-                                >
-                                    <Github size={16} />
-                                </Button>
-                            )}
-                        </div>
-
-                        {project.featured && (
-                            <div className="absolute top-4 left-4">
-                                <span className="bg-gradient-to-r from-pink-500 to-purple-500 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-[0_2px_10px_rgba(217,70,239,0.3)]">
-                                    {t('projects_section.featured')}
-                                </span>
-                            </div>
-                        )}
-
-                        <div className="absolute top-4 right-4">
-                            <span className="bg-white/90 dark:bg-gray-900/90 border border-gray-200/50 dark:border-gray-700/60 text-gray-800 dark:text-gray-100 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm backdrop-blur-md">
-                                {project.category}
-                            </span>
-                        </div>
-                    </div>
-
-                    <div className="p-6">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 transition-colors duration-300 group-hover:text-blue-600 dark:group-hover:text-sky-400">
-                            {project.title}
-                        </h3>
-
-                        <p className="text-gray-600 dark:text-gray-400 text-sm mb-5 leading-relaxed h-[60px] line-clamp-3">
-                            {project.description}
-                        </p>
-
-                        <div className="mb-5">
-                            <h4 className="text-xs font-bold text-gray-900 dark:text-gray-300 uppercase tracking-wider mb-2.5">
-                                {t('projects_section.key_features')}
-                            </h4>
-                            <ul className="text-xs text-gray-600 dark:text-gray-400 space-y-1.5">
-                                {project.highlights
-                                    .slice(0, 2)
-                                    .map(
-                                        (
-                                            highlight,
-                                            index
-                                        ) => (
-                                            <li
-                                                key={index}
-                                                className="flex items-start"
-                                            >
-                                                <span className="w-1.5 h-1.5 bg-gradient-to-r from-sky-400 to-blue-500 rounded-full mt-1.5 mr-2.5 flex-shrink-0"></span>
-                                                <span className="line-clamp-2">{highlight}</span>
-                                            </li>
-                                        )
-                                    )}
-                            </ul>
-                        </div>
-
-                        <div className="flex flex-wrap gap-2 mb-6">
-                            {project.technologies
-                                .slice(0, 4)
-                                .map((tech, index) => (
-                                    <span
-                                        key={index}
-                                        className="text-[10px] bg-sky-50 dark:bg-sky-950/45 text-sky-600 dark:text-sky-400 font-bold border border-sky-100 dark:border-sky-900/40 px-2.5 py-1 rounded-full shadow-sm"
-                                    >
-                                        {tech}
-                                    </span>
-                                ))}
-                            {project.technologies.length > 4 && (
-                                <span className="text-xs text-gray-500 dark:text-gray-400 self-center font-medium pl-1">
-                                    +{project.technologies.length - 4} {t('projects_section.more')}
-                                </span>
-                            )}
-                        </div>
-
-                        <div className="flex space-x-3">
-                            {project.links.live && project.links.live !== "#" && (
-                                <Button
-                                    variant="primary"
-                                    size="sm"
-                                    href={project.links.live}
-                                    target="_blank"
-                                    className="flex-1"
-                                >
-                                    <ExternalLink
-                                        size={14}
-                                        className="mr-1.5"
-                                    />
-                                    {t('projects_section.live_demo')}
-                                </Button>
-                            )}
-                            {project.links.github && (
-                                <Button
-                                    variant="outline"
-                                    size="sm"
-                                    href={project.links.github}
-                                    target="_blank"
-                                    className="flex-1"
-                                >
-                                    <Github
-                                        size={14}
-                                        className="mr-1.5"
-                                    />
-                                    {t('projects_section.code')}
-                                </Button>
-                            )}
-                        </div>
-                    </div>
-                </Card>
-            </div>
-        </motion.div>
-    );
-};
-
-const Projects = () => {
-    const { t } = useTranslation();
-    const [activeFilter, setActiveFilter] = useState("All");
-    const projects = t('projects', { returnObjects: true });
-    const social = t('social', { returnObjects: true });
-
-    const categories = [
-        "All",
-        ...new Set(projects.map((project) => project.category)),
-    ];
-
-    const filteredProjects =
-        activeFilter === "All"
-            ? projects
-            : projects.filter((project) => project.category === activeFilter);
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2,
-            },
-        },
+          {t("kael.live")}
+          <span>
+            <ArrowUpRight size={17} />
+          </span>
+        </a>
+      )}
+      {project.links?.github && (
+        <a
+          className="icon-button"
+          href={project.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${t("kael.source")}: ${project.title}`}
+        >
+          <Github size={19} />
+        </a>
+      )}
+    </div>
+  );
+}
+function ProjectDialog({ project, onClose }) {
+  const { t } = useTranslation();
+  const dialog = useRef();
+  useEffect(() => {
+    const element = dialog.current;
+    const previousFocus = document.activeElement;
+    element.showModal();
+    const original = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      element.close();
+      document.body.style.overflow = original;
+      previousFocus?.focus();
     };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.6 },
-        },
-    };
-
-    return (
-        <section id="projects" className="py-20 bg-white dark:bg-gray-900">
-            <div className="section-container">
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                >
-                    <motion.div
-                        className="text-center mb-16"
-                        variants={itemVariants}
-                    >
-                        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-                            {t('projects_section.title')} <span className="gradient-text">{t('projects_section.highlight')}</span>
-                        </h2>
-                        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                            {t('projects_section.subtitle')}
-                        </p>
-                    </motion.div>
-
-                    <motion.div
-                        className="flex flex-wrap justify-center items-center gap-4 mb-12"
-                        variants={itemVariants}
-                    >
-                        <div className="flex items-center space-x-2">
-                            <Filter
-                                size={18}
-                                className="text-gray-500 dark:text-gray-400"
-                            />
-                            <span className="text-gray-600 dark:text-gray-400 font-semibold text-sm uppercase tracking-wider">
-                                {t('projects_section.filter_by')}
-                            </span>
-                        </div>
-
-                        <div className="flex flex-wrap justify-center gap-2">
-                            {categories.map((category) => (
-                                <button
-                                    key={category}
-                                    onClick={() => setActiveFilter(category)}
-                                    className={`px-4 py-2 text-sm rounded-full font-bold transition-all duration-300 cursor-target border ${
-                                        activeFilter === category
-                                            ? "bg-gradient-to-r from-sky-400 to-blue-600 text-white shadow-md shadow-blue-500/20 border-transparent transform scale-102"
-                                            : "bg-gray-50/50 dark:bg-gray-900/30 text-gray-700 dark:text-gray-300 border-gray-200/50 dark:border-gray-800/40 hover:bg-gray-100/50 dark:hover:bg-gray-800/30"
-                                    }`}
-                                >
-                                    {category}
-                                </button>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={activeFilter}
-                            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-                            variants={containerVariants}
-                            initial="hidden"
-                            animate="visible"
-                            exit="hidden"
-                        >
-                            {filteredProjects.map((project) => (
-                                <ProjectCard
-                                    key={project.id}
-                                    project={project}
-                                    t={t}
-                                    itemVariants={itemVariants}
-                                />
-                            ))}
-                        </motion.div>
-                    </AnimatePresence>
-
-                    {filteredProjects.length === 0 && (
-                        <motion.div
-                            className="text-center py-12"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                        >
-                            <p className="text-gray-600 dark:text-gray-400 text-lg">
-                                {t('projects_section.no_projects')}
-                            </p>
-                        </motion.div>
-                    )}
-
-                    <motion.div
-                        className="text-center mt-16"
-                        variants={itemVariants}
-                    >
-                        <Button
-                            variant="glass-reflective"
-                            size="lg"
-                            href={social.github}
-                            target="_blank"
-                        >
-                            <Github size={20} className="mr-2" />
-                            {t('projects_section.view_all_on_github')}
-                        </Button>
-                    </motion.div>
-                </motion.div>
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      className="project-dialog"
+      aria-labelledby="dialog-project-title"
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="dialog-content">
+        <button
+          className="icon-button dialog-close"
+          onClick={onClose}
+          aria-label={t("kael.close")}
+        >
+          <X size={21} />
+        </button>
+        <img className="dialog-image" src={project.image} alt={project.title} />
+        <div className="dialog-body">
+          <p className="eyebrow">
+            {project.category} / {String(project.id).padStart(2, "0")}
+          </p>
+          <h2 id="dialog-project-title">{project.title}</h2>
+          <p>{project.description}</p>
+          <div className="tech-list">
+            {project.technologies.map((tech) => (
+              <span key={tech}>{tech}</span>
+            ))}
+          </div>
+          {project.highlights?.length > 0 && (
+            <ul className="project-highlights">
+              {project.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
+          <ProjectLinks project={project} />
+        </div>
+      </div>
+    </dialog>
+  );
+}
+export default function Projects() {
+  const { t } = useTranslation();
+  const projects = t("projects", { returnObjects: true });
+  const [filter, setFilter] = useState("all");
+  const [selectedId, setSelectedId] = useState(null);
+  const categories = [...new Set(projects.map((project) => project.category))];
+  const filtered =
+    filter === "all"
+      ? projects
+      : projects.filter((project) => project.category === filter);
+  const selected = projects.find((project) => project.id === selectedId);
+  return (
+    <section
+      id="projects"
+      className="projects-section section-shell"
+      aria-labelledby="projects-title"
+    >
+      <div className="section-rule">
+        <span className="eyebrow">{t("kael.workLabel")}</span>
+        <span className="mono">02 — 04</span>
+      </div>
+      <Reveal className="section-heading work-heading">
+        <h2 id="projects-title">
+          {t("kael.workTitle")}
+          <span className="accent">.</span>
+        </h2>
+        <p>{t("kael.workDescription")}</p>
+      </Reveal>
+      {projects.slice(0, 3).map((project, index) => (
+        <article
+          key={project.id}
+          className={`project-exhibit chapter exhibit-${index}`}
+          data-scene-step={index + 5}
+          data-nav-section="projects"
+          aria-labelledby={`project-title-${project.id}`}
+        >
+          <Reveal className="project-visual">
+            <Tilt className="project-stage">
+              <span className="project-stage-index" aria-hidden="true">
+                0{index + 1}
+              </span>
+              <div className="stage-grid" />
+              <button
+                className="project-screen"
+                onClick={() => setSelectedId(project.id)}
+                aria-label={`${t("kael.viewDetails")}: ${project.title}`}
+              >
+                <div className="browser-bar" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                  <i>
+                    {project.links?.live
+                      ? new URL(project.links.live).hostname
+                      : "Kha / PROJECT"}
+                  </i>
+                  <ArrowUpRight size={12} />
+                </div>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  width="960"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="project-screen-action">
+                  <Plus size={20} />
+                  {t("kael.viewDetails")}
+                </span>
+              </button>
+              <div className="stage-meta mono">
+                <span>{project.category}</span>
+                <span>DESIGN → DEVELOPMENT</span>
+              </div>
+            </Tilt>
+          </Reveal>
+          <Reveal className="project-copy">
+            <div className="project-kicker mono">
+              <span>0{index + 1} / 03</span>
+              <span>{t("kael.selected")}</span>
             </div>
-        </section>
-    );
-};
-
-export default Projects;
+            <h3 id={`project-title-${project.id}`}>{project.title}</h3>
+            <p className="project-description">{project.description}</p>
+            <div className="tech-list">
+              {project.technologies.slice(0, 5).map((tech) => (
+                <span key={tech}>{tech}</span>
+              ))}
+            </div>
+            <div className="project-feature">
+              <span className="accent">↳</span>
+              <p>{project.highlights?.[0]}</p>
+            </div>
+            <ProjectLinks project={project} />
+          </Reveal>
+        </article>
+      ))}
+      <div className="project-archive">
+        <Reveal className="archive-heading">
+          <div>
+            <p className="eyebrow">{t("kael.archiveLabel")}</p>
+            <h3>{t("kael.archiveTitle")}</h3>
+          </div>
+          <span className="archive-count mono">
+            {String(projects.length).padStart(2, "0")} / {t("kael.projects")}
+          </span>
+        </Reveal>
+        <div
+          className="archive-filters"
+          role="group"
+          aria-label={t("projects_section.filter_by")}
+        >
+          {["all", ...categories].map((category) => (
+            <button
+              key={category}
+              className={filter === category ? "is-active" : ""}
+              aria-pressed={filter === category}
+              onClick={() => setFilter(category)}
+            >
+              {category === "all" ? t("kael.all") : category}
+            </button>
+          ))}
+        </div>
+        <div className="archive-list">
+          {filtered.map((project) => (
+            <button
+              className="archive-card"
+              key={project.id}
+              onClick={() => setSelectedId(project.id)}
+            >
+              <div className="archive-image">
+                <img
+                  src={project.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="480"
+                  height="300"
+                />
+                <span className="archive-open">
+                  <ArrowUpRight size={24} />
+                </span>
+              </div>
+              <div className="archive-card-info">
+                <span className="mono">
+                  {project.category}{" "}
+                  <i>/{String(project.id).padStart(2, "0")}</i>
+                </span>
+                <h4>{project.title}</h4>
+                <span className="archive-tech mono">
+                  {project.technologies.slice(0, 3).join(" · ")}
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+      {selected && (
+        <ProjectDialog
+          key={selected.id}
+          project={selected}
+          onClose={() => setSelectedId(null)}
+        />
+      )}
+    </section>
+  );
+}
