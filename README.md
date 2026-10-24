@@ -34,7 +34,7 @@ Vite tạo thư mục `dist` để triển khai. Source này chưa được tự
 
 ## Cách giữ hiệu năng
 
-- Nội dung HTML được dựng trước. Scene và Three.js được tách thành các bundle tải sau.
+- Nội dung HTML được dựng sẵn để giữ bố cục. Màn hình chờ che trang và khóa tương tác cho đến khi cảnh 3D render xong những khung hình đầu tiên. Scene và Three.js được tách thành các bundle riêng.
 - Chỉ một Canvas. Model được gộp theo vật liệu và nén Meshopt; texture WebP. Cây giảm từ 69,806 xuống 21,033 tam giác, sách và lọ gốm cũng được giảm chi tiết hình học.
 - Shadow map và contact shadows chỉ tính khi scene cần cập nhật, không tính lại theo mỗi bước camera. Không bloom, SSR, physics hoặc ray tracing chạy liên tục.
 - DPR giới hạn 1.5 trên desktop, 1 trên mobile/máy được nhận diện hạn chế tài nguyên.
@@ -46,7 +46,7 @@ Vite tạo thư mục `dist` để triển khai. Source này chưa được tự
 - Nút tạm dừng: giữ camera ở góc toàn cảnh; mặc định cũng tôn trọng thiết lập giảm chuyển động của hệ điều hành.
 - Ảnh dự án/ảnh đại diện được chuyển sang WebP, lazy-load và giới hạn kích thước. Bộ 11 ảnh chuyển đổi: 9.53 MB → 0.62 MB, giảm khoảng 94%. Ảnh gốc vẫn được giữ để chỉnh sửa về sau, không được tải trong giao diện mới.
 - Font Inter và JetBrains Mono đặt trong `public/fonts`, có subset tiếng Việt và giấy phép đi kèm.
-- WebGL, model hoặc chunk 3D lỗi: nội dung vẫn hoạt động, sử dụng hình dự phòng bằng CSS.
+- WebGL, model hoặc chunk 3D lỗi: màn hình chờ đóng để nội dung vẫn hoạt động với hình dự phòng bằng CSS. Sau 15 giây chờ, người xem cũng có thể chọn xem portfolio ngay.
 
 Không thể đảm bảo một mức FPS chung cho mọi GPU, trình duyệt và chế độ tiết kiệm pin. Kết quả kiểm thử chức năng và giới hạn đo được ghi trong `docs/QA.md`.
 

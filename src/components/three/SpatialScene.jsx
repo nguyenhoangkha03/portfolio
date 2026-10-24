@@ -1,6 +1,5 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useProgress } from "@react-three/drei";
-import { useTranslation } from "react-i18next";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { MathUtils, Vector3, ACESFilmicToneMapping } from "three";
 import { useJourney } from "../../contexts/JourneyContext";
@@ -125,10 +124,9 @@ function CameraRig({ scene, reducedMotion, mobile, eco, onSlow }) {
   });
   return null;
 }
-export default function SpatialScene() {
+export default function SpatialScene({ onReady, onProgress, onUnavailable }) {
   const { scene, reducedMotion, quality, activeSection } = useJourney();
   const { theme } = useTheme();
-  const { t } = useTranslation();
   const { progress } = useProgress();
   const [roomReady, setRoomReady] = useState(false);
   const [visible, setVisible] = useState(!document.hidden),
@@ -143,6 +141,16 @@ export default function SpatialScene() {
     navigator.connection?.saveData;
   const eco = quality === "eco" || slow;
   const low = mobile || constrained || quality === "eco";
+  const handleRoomReady = useCallback(() => {
+    setRoomReady(true);
+    onReady();
+  }, [onReady]);
+  useEffect(() => {
+    onProgress(progress);
+  }, [onProgress, progress]);
+  useEffect(() => {
+    if (lost) onUnavailable();
+  }, [lost, onUnavailable]);
   useEffect(() => {
     const visibility = () => setVisible(!document.hidden);
     const media = matchMedia("(max-width:799px)");
@@ -158,13 +166,6 @@ export default function SpatialScene() {
   if (lost) return null;
   return (
     <div className="spatial-canvas">
-      {!roomReady && (
-        <div className="scene-loading mono">
-          <span>{t("kael.loadingStudio")}</span>
-          <strong>{Math.round(progress)}%</strong>
-          <i style={{ "--load": `${progress}%` }} />
-        </div>
-      )}
       <Canvas
         camera={{
           position: ROOM_VIEWS[0].position,
@@ -175,9 +176,11 @@ export default function SpatialScene() {
         shadows="soft"
         dpr={low ? 1 : Math.min(devicePixelRatio, 1.5)}
         frameloop={
-          visible && (activeSection === "home" || activeSection === "studio")
-            ? "demand"
-            : "never"
+          !roomReady
+            ? "always"
+            : visible && (activeSection === "home" || activeSection === "studio")
+              ? "demand"
+              : "never"
         }
         gl={{ alpha: true, antialias: true, powerPreference: "default" }}
         fallback={null}
@@ -207,7 +210,7 @@ export default function SpatialScene() {
           <AtelierRoom
             dark={theme === "dark"}
             low={low}
-            onReady={setRoomReady}
+            onReady={handleRoomReady}
           />
         </Suspense>
       </Canvas>

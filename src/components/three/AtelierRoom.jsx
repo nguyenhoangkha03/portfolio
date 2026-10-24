@@ -1,5 +1,5 @@
-import { useEffect, useMemo } from "react";
-import { useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import {
   BakeShadows,
   ContactShadows,
@@ -358,15 +358,25 @@ function Architecture({ dark }) {
 }
 function RoomReady({ onReady }) {
   const { gl, invalidate } = useThree();
+  const frames = useRef(0);
+  const notification = useRef(0);
   useEffect(() => {
-    document.documentElement.dataset.webgl = "ready";
+    frames.current = 0;
     gl.shadowMap.needsUpdate = true;
     invalidate();
-    onReady(true);
     return () => {
+      cancelAnimationFrame(notification.current);
       delete document.documentElement.dataset.webgl;
     };
-  }, [gl, invalidate, onReady]);
+  }, [gl, invalidate]);
+  useFrame(() => {
+    // Let the complete room and its shadows render before revealing the page.
+    if (++frames.current !== 2) return;
+    notification.current = requestAnimationFrame(() => {
+      document.documentElement.dataset.webgl = "ready";
+      onReady();
+    });
+  });
   return null;
 }
 export default function AtelierRoom({ dark, low, onReady }) {
@@ -469,7 +479,7 @@ export default function AtelierRoom({ dark, low, onReady }) {
     </>
   );
 }
-// The scene module is lazy-loaded after HTML paint; preload its local assets in parallel.
+// Preload local room assets in parallel while the page loader is visible.
 MODELS.forEach((name) =>
   useGLTF.preload(`${MODEL_ROOT}${name}.glb`, false, true),
 );
