@@ -1,0 +1,218 @@
+{
+  "url": "http://127.0.0.1:5190/",
+  "browser": "158.0.8127.108",
+  "widths": [
+    1920,
+    1440,
+    1280,
+    768,
+    390,
+    320
+  ],
+  "live": "filters 9/5/1/3, dialog Esc, form validation, mocked EmailJS 200/503, CV, language, theme",
+  "full_tour": {
+    "layers": 80,
+    "hero_layers_completed_at_scroll_top": 13,
+    "phase_sequence": [
+      "intro",
+      "build",
+      "gather",
+      "return",
+      "flock"
+    ],
+    "max_scroll": 8855,
+    "end_scroll": 0,
+    "trace": [
+      [
+        "intro",
+        0,
+        80,
+        0
+      ],
+      [
+        "build",
+        0,
+        80,
+        0
+      ],
+      [
+        "build",
+        1,
+        80,
+        0
+      ],
+      [
+        "build",
+        13,
+        80,
+        0
+      ],
+      [
+        "build",
+        20,
+        80,
+        791
+      ],
+      [
+        "build",
+        26,
+        80,
+        791
+      ],
+      [
+        "build",
+        29,
+        80,
+        1525
+      ],
+      [
+        "build",
+        32,
+        80,
+        1525
+      ],
+      [
+        "build",
+        34,
+        80,
+        1525
+      ],
+      [
+        "build",
+        44,
+        80,
+        1525
+      ],
+      [
+        "build",
+        45,
+        80,
+        2418
+      ],
+      [
+        "build",
+        47,
+        80,
+        2418
+      ],
+      [
+        "build",
+        48,
+        80,
+        3106
+      ],
+      [
+        "build",
+        50,
+        80,
+        3106
+      ],
+      [
+        "build",
+        53,
+        80,
+        3794
+      ],
+      [
+        "build",
+        59,
+        80,
+        4593
+      ],
+      [
+        "build",
+        61,
+        80,
+        5281
+      ],
+      [
+        "build",
+        62,
+        80,
+        5281
+      ],
+      [
+        "build",
+        64,
+        80,
+        5876
+      ],
+      [
+        "build",
+        67,
+        80,
+        5876
+      ],
+      [
+        "build",
+        69,
+        80,
+        6021
+      ],
+      [
+        "build",
+        70,
+        80,
+        6888
+      ],
+      [
+        "build",
+        71,
+        80,
+        6888
+      ],
+      [
+        "build",
+        72,
+        80,
+        6888
+      ],
+      [
+        "build",
+        73,
+        80,
+        7641
+      ],
+      [
+        "build",
+        77,
+        80,
+        8062
+      ],
+      [
+        "build",
+        78,
+        80,
+        8855
+      ],
+      [
+        "gather",
+        80,
+        80,
+        8855
+      ],
+      [
+        "return",
+        80,
+        80,
+        8855
+      ],
+      [
+        "flock",
+        80,
+        80,
+        0
+      ]
+    ]
+  },
+  "replay": "five starts, Go Live and Escape, no overlay or concealment left",
+  "resize_abort": true,
+  "runtime_reduced_motion": true,
+  "manual_scroll": "no automatic scrolling; wheel reveals the next visible group",
+  "fallbacks": "reduced motion, swarm=off, HTML without JavaScript",
+  "mobile": "390 \u00d7 844 DPR 2 touch emulation, menu focus loop, Escape, anchor, 5-cursor Swarm",
+  "studio": "lazy-load/ready/close with Chrome SwiftShader, unavailable chunk shows fallback and three notes",
+  "canvas_unavailable": "Live page remains available after 2D context failure",
+  "slow_resource": "skip while preparing, replay after decode deadline, single canvas",
+  "direct_links": "projects/contact/studio deep links and reload; 720 CSS px at DPR 2"
+}

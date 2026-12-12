@@ -15,11 +15,11 @@ import { useTheme } from "../../contexts/ThemeContext";
 import { useJourney } from "../../contexts/JourneyContext";
 const SECTIONS = [
   "home",
-  "studio",
-  "about",
   "projects",
+  "about",
   "experience",
   "contact",
+  "studio",
 ];
 export default function Navigation() {
   const { t, i18n } = useTranslation();
@@ -40,7 +40,8 @@ export default function Navigation() {
     const footer = document.querySelector(".site-footer");
     const dock = document.querySelector(".experience-controls");
     const rail = document.querySelector(".chapter-rail");
-    const background = [main, header, footer, dock, rail].filter(Boolean);
+    const swarm = document.querySelector(".swarm-hud, .swarm-replay");
+    const background = [main, header, footer, dock, rail, swarm].filter(Boolean);
     background.forEach((el) => {
       el.inert = true;
     });
@@ -86,7 +87,7 @@ export default function Navigation() {
           Kha<span>®</span>
         </a>
         <nav className="desktop-nav" aria-label={t("kael.navigation")}>
-          {["studio", "projects", "experience"].map((section) => (
+          {["projects", "about", "experience", "studio"].map((section) => (
             <a
               key={section}
               href={`#${section}`}

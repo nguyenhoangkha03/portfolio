@@ -1,78 +1,62 @@
 # Kha — Beyond Ordinary
 
-Bản nâng cấp toàn diện portfolio cá nhân, ngày 23/10/2026.
+Portfolio của Nguyễn Hoàng Kha với bố cục editorial, trải nghiệm Swarm Rebuild và Studio 3D. Trang Live mở mặc định ở chế độ đầy đủ. Người xem có thể bật từng trải nghiệm từ nút trên trang.
 
-## Chạy trên máy
+## Chạy cục bộ
 
-Dùng Node.js **22.12 trở lên**. Trong thư mục `portfolio-edit`:
+Yêu cầu Node.js 22.12 trở lên. Dùng các lệnh sau trong thư mục gốc của portfolio.
 
 ```bash
 npm ci
-npm run dev
+npm run dev -- --host 127.0.0.1 --port 5188 --strictPort
 ```
 
-Kiểm tra bản production:
+Kiểm tra bằng bản dựng production cục bộ.
 
 ```bash
+npm run lint
 npm run build
-npm run preview
+npm run preview -- --host 127.0.0.1 --port 5190 --strictPort
 ```
 
-Vite tạo thư mục `dist` để triển khai. Source này chưa được tự động đưa lên website đang chạy.
+Vite xuất bản dựng vào `dist/`. Các gói tham chiếu nằm trong `references/` và minh chứng nằm trong `docs/`. Vite đóng gói mã nguồn và tài nguyên production từ `public/`.
 
-## Thiết kế mới
+## Trải nghiệm
 
-- Art direction graphite + mint, typography lớn, hai chế độ sáng/tối.
-- Studio kiến trúc với **8 model thật từ Poly Haven**: ghế gỗ bọc da, sofa, bàn đá, cây cảnh, đèn bàn, laptop, bộ sách và lọ gốm. Các model có texture PBR của tác giả, không còn dùng khối màu đơn giản làm đồ nội thất chính.
-- Vật liệu gỗ, tường và bàn từ Poly Haven; ánh sáng môi trường Venice Sunset HDRI, bóng hướng chiếu và bóng tiếp xúc lưu lại sau khi tính. Ngoài cửa kính là panorama từ cùng HDRI.
-- Toàn bộ asset có giấy phép CC0, được đóng gói tại `public/studio`. Xem tác giả, nguồn, thay đổi và giấy phép trong `docs/THIRD_PARTY_ASSETS.md`; website có liên kết nguồn ở footer.
-- Cuộn trang để camera đi từ góc toàn cảnh vào bàn làm việc, sang tường dự án rồi đến góc đọc sách và sofa. Cuộn ngược để quay lại. Phòng và đồ vật giữ nguyên vị trí.
-- Ba điểm dừng Studio có khoảng giữ góc nhìn để đọc, tiếp theo là nội dung portfolio chi tiết. Camera đi theo hai đường cong riêng cho vị trí và hướng nhìn; phản hồi con trỏ nhẹ trên desktop.
-- Showcase dự án dạng màn hình nổi, tương tác nghiêng theo con trỏ, bộ lọc danh mục và dialog chi tiết.
-- Giới thiệu cá nhân, chuyên môn, timeline kinh nghiệm và khu vực liên hệ thiết kế lại.
-- Tiếng Việt/Anh, tải CV, sao chép email, menu mobile có quản lý focus, form kiểm tra lỗi bằng React Hook Form.
+- **Live** có chân dung từ ảnh gốc, bố cục Việt/Anh, chế độ sáng/tối, 9 dự án có bộ lọc và dialog chi tiết, 3 showcase, kinh nghiệm, tải CV và liên hệ.
+- **Swarm Rebuild** dựng từng lớp HTML thật. Các con trỏ trên Canvas 2D nhận nhiệm vụ theo nhóm và thứ tự phụ thuộc. Khung chọn, đường căn chỉnh, vệt con trỏ và tiến độ đi cùng thao tác dựng. Có tốc độ 0,5×, 1×, 2× và 3×, tạm dừng, tiếp tục và phát lại. Chọn **Xem trang ngay** hoặc nhấn **Esc** để kết thúc tour. Tắt **Tự cuộn** để cuộn tới vùng đang chờ dựng.
+- **Chế độ giảm chuyển động** và tham số `?swarm=off` mở Live với các điều khiển Swarm ẩn. Bản HTML khi tắt JavaScript cung cấp phần giới thiệu, một số dự án, CV và email trực tiếp.
+- **Studio 3D** tải theo yêu cầu bằng nút ở cuối trang. Người xem cuộn qua bàn làm việc, tường dự án và góc đọc sách. Studio tự chọn DPR và kích thước texture theo thiết bị, chỉ render khi cần, có chế độ tiết kiệm và ưu tiên giảm chuyển động. Khi tải cảnh lỗi, mô tả các điểm dừng và hình dự phòng vẫn xuất hiện.
+- Studio dùng tám model Poly Haven, texture PBR và HDRI Venice Sunset. Model được nén Meshopt, texture dùng WebP. Xem [nguồn và giấy phép CC0](docs/THIRD_PARTY_ASSETS.md).
 
-## Cách giữ hiệu năng
+## Mã nguồn và kiểm thử
 
-- Nội dung HTML được dựng sẵn để giữ bố cục. Màn hình chờ che trang và khóa tương tác cho đến khi cảnh 3D render xong những khung hình đầu tiên. Scene và Three.js được tách thành các bundle riêng.
-- Chỉ một Canvas. Model được gộp theo vật liệu và nén Meshopt; texture WebP. Cây giảm từ 69,806 xuống 21,033 tam giác, sách và lọ gốm cũng được giảm chi tiết hình học.
-- Shadow map và contact shadows chỉ tính khi scene cần cập nhật, không tính lại theo mỗi bước camera. Không bloom, SSR, physics hoặc ray tracing chạy liên tục.
-- DPR giới hạn 1.5 trên desktop, 1 trên mobile/máy được nhận diện hạn chế tài nguyên.
-- Theo dõi thời gian khung hình trong lúc camera đang chuyển động, sau warm-up: hai cửa sổ liên tiếp dưới 40 FPS sẽ giảm DPR, thấp nhất 0.75. Nếu dưới 27 FPS, tắt phản hồi con trỏ trong phiên. Không coi thời gian đứng yên là khung hình chậm.
-- Cả Auto và Tiết kiệm đều render theo nhu cầu, dừng khi camera đã ổn định. Khi tab bị ẩn hoặc đã đi qua Studio tới phần nội dung chi tiết: dừng vòng render.
-- Profile mobile/máy ít bộ nhớ được chọn khi tải scene: texture model 512 px và sàn 1K; desktop dùng model 1K và sàn 2K. Giữ cùng profile khi resize để tránh nạp gấp đôi bộ texture.
-- Bộ asset thực tế tải cho desktop khoảng **8.25 MB**, mobile khoảng **4.59 MB**, chưa gồm bundle và nội dung portfolio. Các asset tải song song sau HTML, có tiến độ tải trên giao diện.
-- Nút **Tự thích ứng / Tiết kiệm** ở góc dưới: Tiết kiệm giới hạn DPR ở 1, bỏ phản hồi con trỏ, giữ nguyên hành trình camera theo cuộn.
-- Nút tạm dừng: giữ camera ở góc toàn cảnh; mặc định cũng tôn trọng thiết lập giảm chuyển động của hệ điều hành.
-- Ảnh dự án/ảnh đại diện được chuyển sang WebP, lazy-load và giới hạn kích thước. Bộ 11 ảnh chuyển đổi: 9.53 MB → 0.62 MB, giảm khoảng 94%. Ảnh gốc vẫn được giữ để chỉnh sửa về sau, không được tải trong giao diện mới.
-- Font Inter và JetBrains Mono đặt trong `public/fonts`, có subset tiếng Việt và giấy phép đi kèm.
-- WebGL, model hoặc chunk 3D lỗi: màn hình chờ đóng để nội dung vẫn hoạt động với hình dự phòng bằng CSS. Sau 15 giây chờ, người xem cũng có thể chọn xem portfolio ngay.
-
-Không thể đảm bảo một mức FPS chung cho mọi GPU, trình duyệt và chế độ tiết kiệm pin. Kết quả kiểm thử chức năng và giới hạn đo được ghi trong `docs/QA.md`.
-
-## Nội dung và cấu trúc
-
-| File | Vai trò |
+| Đường dẫn | Vai trò |
 | --- | --- |
-| `src/Portfolio.jsx` | Bố cục, tải trễ scene, error boundary |
-| `src/components/three/SpatialScene.jsx` | Camera, trạng thái tải, DPR tự thích ứng và vòng render |
-| `src/components/three/AtelierRoom.jsx` | Asset GLB, vật liệu PBR, kiến trúc, ánh sáng và bóng |
-| `src/components/three/cameraRoute.js` | Các góc camera và đường cong di chuyển trong Studio |
-| `public/studio/` | Model, texture, HDRI, bộ mobile và giấy phép |
-| `src/components/sections/StudioTour.jsx` | Ba điểm dừng khám phá căn phòng |
-| `src/contexts/JourneyContext.jsx` | Vị trí chương, tiến độ cuộn, tùy chọn hiệu ứng |
-| `src/components/sections/` | Nội dung các phần và tương tác |
-| `src/components/common/Navigation.jsx` | Điều hướng, ngôn ngữ, theme, menu mobile, nút hiệu ứng |
-| `src/index.css` | Giao diện responsive |
-| `src/fonts.css` | Font cục bộ |
-| `src/locales/kael.js` | Nội dung giao diện Việt/Anh |
-| `src/locales/{en,vi}/translation.json` | Thông tin cá nhân, dự án, kinh nghiệm |
+| `src/Portfolio.jsx`, `src/editorial.css` | Bố cục, giao diện responsive và tải Studio theo yêu cầu |
+| `src/effects/swarm/` | Đo lớp DOM, vòng đời tour, nhiệm vụ và chuyển động con trỏ |
+| `src/components/sections/` | Hero, dự án, giới thiệu, kinh nghiệm, liên hệ và Studio |
+| `src/components/three/`, `public/studio/` | Cảnh, camera, profile render và tài nguyên 3D |
+| `src/locales/` | Nội dung Việt/Anh |
+| `docs/portfolio-redesign/` | Nghiên cứu, tiêu chí, kết quả nghiệm thu và minh chứng |
 
-Các component/hook cũ chưa dùng vẫn được giữ để tham khảo. Không có backend mới hoặc thay đổi đường dẫn website hiện có.
+Build có thể báo dữ liệu Browserslist cũ và kích thước chunk Three.js. Swarm và Studio được tách riêng và tải khi người xem mở trải nghiệm.
+
+Các phép thử cần Python, Playwright và Chrome. Quay tour cần thêm FFmpeg và FFmpeg của Playwright.
+
+```powershell
+$env:PORTFOLIO_QA_URL = "http://127.0.0.1:5190/"
+python docs/portfolio-redesign/evidence/verify-implementation.py
+python docs/portfolio-redesign/evidence/capture-swarm.py --mode measure
+python -m playwright install ffmpeg
+python docs/portfolio-redesign/evidence/capture-swarm.py --mode record
+```
+
+Xem [kết quả và giới hạn kiểm thử](docs/portfolio-redesign/10_PROJECT_PROGRESS.md).
 
 ## EmailJS
 
-Cấu hình `.env` từ source đầu vào được giữ nguyên. Form dùng:
+Form sử dụng cấu hình Vite sau.
 
 ```dotenv
 VITE_EMAILJS_SERVICE_ID=
@@ -80,13 +64,4 @@ VITE_EMAILJS_TEMPLATE_ID=
 VITE_EMAILJS_PUBLIC_KEY=
 ```
 
-Template nhận `first_name`, `last_name`, `user_email`, `subject`, `message`. Sau khi thay `.env`, khởi động lại Vite hoặc build lại. Kiểm thử đã xác nhận validation, chưa gửi email thật. Nếu EmailJS thất bại, form cung cấp liên kết email trực tiếp.
-
-## Kiểm tra mã nguồn
-
-```bash
-npm run lint
-npm run build
-```
-
-Build có cảnh báo kích thước Three.js: engine này nằm trong chunk tải trễ, không nằm trong bundle khởi tạo nội dung. Tham khảo nguyên tắc render theo nhu cầu: https://r3f.docs.pmnd.rs/advanced/scaling-performance
+Template nhận `first_name`, `last_name`, `user_email`, `subject` và `message`. Khởi động lại Vite hoặc build lại sau khi thay đổi `.env`. Khi gửi gặp lỗi, người xem có thể dùng liên kết email trực tiếp. Kiểm thử trình duyệt chặn request gửi và mô phỏng cả phản hồi thành công lẫn thất bại.

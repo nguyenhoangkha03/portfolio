@@ -61,23 +61,22 @@ export default function Contact() {
       data-scene-step="9"
       aria-labelledby="contact-title"
     >
-      <div className="section-rule">
+      <div className="section-rule" data-swarm="line">
         <span className="eyebrow">{t("kael.contactLabel")}</span>
-        <span className="mono">04 — 04</span>
       </div>
       <Reveal className="contact-heading">
         <span className="contact-star" aria-hidden="true">
           ✳
         </span>
-        <h2 id="contact-title">
+        <h2 data-swarm="text" id="contact-title">
           {t("kael.contactLine1")}
           <br />
           <em>{t("kael.contactLine2")}</em>
         </h2>
-        <p>{t("kael.contactDescription")}</p>
+        <p data-swarm="text">{t("kael.contactDescription")}</p>
       </Reveal>
       <div className="contact-layout">
-        <Reveal className="contact-direct">
+        <Reveal className="contact-direct" swarm="box">
           <p className="eyebrow">{t("kael.sayHello")}</p>
           <div className="email-row">
             <a className="contact-email" href={`mailto:${personal.email}`}>
@@ -122,7 +121,7 @@ export default function Contact() {
             <ArrowUpRight size={17} />
           </a>
         </Reveal>
-        <Reveal className="contact-form">
+        <Reveal className="contact-form" swarm="box">
           <div className="form-title">
             <h3>{t("kael.formTitle")}</h3>
             <span className="accent">↗</span>

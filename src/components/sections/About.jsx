@@ -14,19 +14,18 @@ export default function About() {
       data-scene-step="4"
       aria-labelledby="about-title"
     >
-      <div className="section-rule">
+      <div className="section-rule" data-swarm="line">
         <span className="eyebrow">{t("kael.introLabel")}</span>
-        <span className="mono">01 — 04</span>
       </div>
       <Reveal className="section-heading">
-        <h2 id="about-title">
+        <h2 data-swarm="text" id="about-title">
           {t("kael.introTitle")}
           <span className="accent">*</span>
         </h2>
-        <p>{t("kael.introDescription")}</p>
+        <p data-swarm="text">{t("kael.introDescription")}</p>
       </Reveal>
       <div className="about-layout">
-        <Reveal className="profile-wrap">
+        <Reveal className="profile-wrap" swarm="image">
           <Tilt className="profile-card">
             <img
               src="/avatar.webp"
@@ -56,7 +55,7 @@ export default function About() {
           </Tilt>
         </Reveal>
         <div className="about-content">
-          <Reveal>
+          <Reveal swarm="text">
             <p className="lead">{t("kael.aboutLead")}</p>
             <a className="text-link" href="#contact">
               {t("kael.together")}
@@ -67,7 +66,7 @@ export default function About() {
             {["frontend", "backend", "tools"].map((group, index) => {
               const Icon = icons[index];
               return (
-                <Reveal key={group} className="discipline" delay={index * 0.05}>
+                <Reveal key={group} className="discipline" swarm="box" delay={index * 0.05}>
                   <div className="discipline-icon">
                     <Icon size={23} strokeWidth={1.3} />
                   </div>
@@ -80,14 +79,13 @@ export default function About() {
                       ))}
                     </div>
                   </div>
-                  <span className="mono discipline-number">0{index + 1}</span>
                 </Reveal>
               );
             })}
           </div>
         </div>
       </div>
-      <div className="stack-strip" aria-label={t("kael.stack")}>
+      <div className="stack-strip" data-swarm="box" aria-label={t("kael.stack")}>
         <span className="eyebrow">{t("kael.stack")}</span>
         <div>
           {[

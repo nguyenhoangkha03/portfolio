@@ -5,8 +5,7 @@ import Reveal from "../ui/Reveal";
 export default function StudioTour() {
   const { t } = useTranslation();
   return (
-    <section
-      id="studio"
+    <div
       className="studio-tour"
       aria-label={t("kael.studioTitle")}
     >
@@ -54,6 +53,6 @@ export default function StudioTour() {
           </div>
         </article>
       ))}
-    </section>
+    </div>
   );
 }

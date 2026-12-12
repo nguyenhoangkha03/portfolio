@@ -14,30 +14,28 @@ export default function Experience() {
       data-scene-step="8"
       aria-labelledby="experience-title"
     >
-      <div className="section-rule">
+      <div className="section-rule" data-swarm="line">
         <span className="eyebrow">{t("kael.journeyLabel")}</span>
-        <span className="mono">03 — 04</span>
       </div>
       <div className="experience-layout">
         <Reveal className="section-heading">
-          <h2 id="experience-title">
+          <h2 data-swarm="text" id="experience-title">
             {t("kael.journeyTitle")}
             <span className="accent">↗</span>
           </h2>
-          <p>{t("kael.journeyDescription")}</p>
+          <p data-swarm="text">{t("kael.journeyDescription")}</p>
           <div className="experience-note mono">{t("kael.alwaysLearning")}</div>
         </Reveal>
         <div className="timeline">
-          {experience.map((entry, index) => (
-            <Reveal className="timeline-entry" key={entry.id}>
+          {experience.map((entry) => (
+            <Reveal className="timeline-entry" key={entry.id} swarm="box">
               <div className="timeline-date mono">
                 <span className="timeline-point" />
                 {entry.duration}
-                <span>{String(index + 1).padStart(2, "0")}</span>
               </div>
               <div className="timeline-content">
                 <p className="eyebrow">{entry.location}</p>
-                <h3>
+                <h3 data-swarm="text">
                   {entry.company}
                   <ArrowUpRight size={24} />
                 </h3>
@@ -59,7 +57,7 @@ export default function Experience() {
         </div>
       </div>
       {Array.isArray(certificates) && (
-        <Reveal className="certification-strip">
+        <Reveal className="certification-strip" swarm="box">
           <span className="eyebrow">{t("kael.certificates")}</span>
           <div>
             {certificates.map((item, index) => (
