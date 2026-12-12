@@ -1,6 +1,6 @@
 # Kha — Beyond Ordinary
 
-Portfolio của Nguyễn Hoàng Kha với bố cục editorial, trải nghiệm Swarm Rebuild và Studio 3D. Trang Live mở mặc định ở chế độ đầy đủ. Người xem có thể bật từng trải nghiệm từ nút trên trang.
+Portfolio của Nguyễn Hoàng Kha với bố cục editorial, trải nghiệm Swarm Rebuild và Studio 3D. Swarm bắt đầu khi mở trang chủ và dựng từng vùng theo thao tác cuộn của người xem. Studio 3D tải khi được mở.
 
 ## Chạy cục bộ
 
@@ -24,8 +24,8 @@ Vite xuất bản dựng vào `dist/`. Các gói tham chiếu nằm trong `refer
 ## Trải nghiệm
 
 - **Live** có chân dung từ ảnh gốc, bố cục Việt/Anh, chế độ sáng/tối, 9 dự án có bộ lọc và dialog chi tiết, 3 showcase, kinh nghiệm, tải CV và liên hệ.
-- **Swarm Rebuild** dựng từng lớp HTML thật. Các con trỏ trên Canvas 2D nhận nhiệm vụ theo nhóm và thứ tự phụ thuộc. Khung chọn, đường căn chỉnh, vệt con trỏ và tiến độ đi cùng thao tác dựng. Có tốc độ 0,5×, 1×, 2× và 3×, tạm dừng, tiếp tục và phát lại. Chọn **Xem trang ngay** hoặc nhấn **Esc** để kết thúc tour. Tắt **Tự cuộn** để cuộn tới vùng đang chờ dựng.
-- **Chế độ giảm chuyển động** và tham số `?swarm=off` mở Live với các điều khiển Swarm ẩn. Bản HTML khi tắt JavaScript cung cấp phần giới thiệu, một số dự án, CV và email trực tiếp.
+- **Swarm Rebuild** dựng từng lớp HTML thật. Các con trỏ trên Canvas 2D nhận nhiệm vụ theo nhóm và thứ tự phụ thuộc. Khung chọn, đường căn chỉnh, vệt con trỏ và tiến độ đi cùng thao tác dựng. Có tốc độ 0,5×, 1×, 2× và 3×, tạm dừng, tiếp tục và phát lại. Chọn **Xem trang ngay** hoặc nhấn **Esc** để kết thúc tour. Bật **Tự cuộn** nếu muốn xem tour tự động. Cuộn tay trong tour tự động để tiếp tục dựng theo vị trí cuộn của bạn.
+- **Chế độ giảm chuyển động** và tham số `?swarm=off` mở Live với các điều khiển Swarm ẩn. Liên kết tới một mục cụ thể mở thẳng ở mục đó. Bản HTML khi tắt JavaScript cung cấp phần giới thiệu, một số dự án, CV và email trực tiếp.
 - **Studio 3D** tải theo yêu cầu bằng nút ở cuối trang. Người xem cuộn qua bàn làm việc, tường dự án và góc đọc sách. Studio tự chọn DPR và kích thước texture theo thiết bị, chỉ render khi cần, có chế độ tiết kiệm và ưu tiên giảm chuyển động. Khi tải cảnh lỗi, mô tả các điểm dừng và hình dự phòng vẫn xuất hiện.
 - Studio dùng tám model Poly Haven, texture PBR và HDRI Venice Sunset. Model được nén Meshopt, texture dùng WebP. Xem [nguồn và giấy phép CC0](docs/THIRD_PARTY_ASSETS.md).
 
@@ -40,7 +40,7 @@ Vite xuất bản dựng vào `dist/`. Các gói tham chiếu nằm trong `refer
 | `src/locales/` | Nội dung Việt/Anh |
 | `docs/portfolio-redesign/` | Nghiên cứu, tiêu chí, kết quả nghiệm thu và minh chứng |
 
-Build có thể báo dữ liệu Browserslist cũ và kích thước chunk Three.js. Swarm và Studio được tách riêng và tải khi người xem mở trải nghiệm.
+Build có thể báo dữ liệu Browserslist cũ và kích thước chunk Three.js. Swarm và Studio có chunk riêng. Swarm tải khi vào trang chủ và Studio tải theo yêu cầu.
 
 Các phép thử cần Python, Playwright và Chrome. Quay tour cần thêm FFmpeg và FFmpeg của Playwright.
 

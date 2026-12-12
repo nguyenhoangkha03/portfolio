@@ -63,7 +63,7 @@ function PortfolioContent() {
         </div>
       )}
       <Navigation />
-      <main id="main-content" tabIndex={-1} ref={swarm.root}>
+      <main id="main-content" tabIndex={-1} ref={swarm.root} data-swarm-preparing={swarm.preparing || undefined}>
         <Hero onTour={swarm.enabled ? swarm.start : undefined} />
         <Projects />
         <About />

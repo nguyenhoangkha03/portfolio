@@ -5,10 +5,14 @@
 | Mốc | Kết quả |
 | --- | --- |
 | P01 · Research & Audit | Đọc hai bộ tài liệu, kiểm ZIP, xem contact sheet toàn video và 60 frame gốc liên tiếp tại ba pha. Kiểm snapshot và giấy phép của năm repo, audit source và ghi baseline trình duyệt. [Nghiên cứu](00_RESEARCH_REPORT.md) · [Phân tích chuyển động](03_REFERENCE_MOTION_ANALYSIS.md) · [Baseline](evidence/baseline-browser.json) |
-| P02–P03 · Visual và Live | Bố cục editorial Việt/Anh, chân dung từ tài nguyên hiện có, 9 dự án và 3 showcase, kỹ năng, kinh nghiệm, CV, form, chế độ sáng/tối. Trang Live hiển thị mặc định. Studio 3D tải từ nút ở cuối trang. |
+| P02–P03 · Visual và Live | Bố cục editorial Việt/Anh, chân dung từ tài nguyên hiện có, 9 dự án và 3 showcase, kỹ năng, kinh nghiệm, CV, form, chế độ sáng/tối. Nội dung Live hiển thị sau khi tour kết thúc hoặc khi người xem chọn xem trang ngay. Studio 3D tải từ nút ở cuối trang. |
 | P04–P06 · Swarm | Các lớp DOM được đo và dựng theo nhóm, giữ Hero hoàn chỉnh một nhịp trước khi cuộn sang Gallery. Canvas 2D hiển thị 12 con trỏ desktop hoặc 5 con trỏ mobile, với nhiệm vụ, đường căn, tay nắm và vệt. Có tự cuộn, pause/resume, 0,5–3×, Esc, Go Live và Replay. |
 | P07–P08 · Polishing và QA | Sửa việc lượt cũ làm mất phiên Replay mới, hủy bước chờ ảnh khi thoát, trả focus, xử lý URL mở thẳng tới section. Đồng hồ tour theo thời gian khung hình để giảm kéo dài trên máy chậm. Canvas có thể hạ độ phân giải và giảm số nét vệt trên khung hình khi tải cao. |
 | P09 · Phát hành | Bản production chạy cục bộ. Working tree giữ trên `main`, chưa commit, push hoặc triển khai công khai. |
+
+## Chế độ khi mở trang chủ
+
+Swarm tự bắt đầu khi mở trang chủ. Người xem cuộn để dựng vùng đang xem và có thể bật **Tự cuộn** trong thanh điều khiển. Các hình ảnh, video và số đo bên dưới được ghi với tour tự cuộn. URL trỏ tới một phần cụ thể, chế độ giảm chuyển động và `?swarm=off` mở nội dung trực tiếp.
 
 ## Đối chiếu hình ảnh và chuyển động
 

@@ -20,13 +20,14 @@ export async function loadTourResources(root, signal) {
   }
 }
 
-export function createTour({ root, canvas, speed, autoScroll, onStatus, onFinish }) {
+export function createTour({ root, canvas, speed, autoScroll, onAutoScrollChange, onStatus, onFinish }) {
   const groups = captureLayers(root, innerHeight);
   const tasks = groups.flatMap(group => group.tasks);
   const ctx = canvas.getContext("2d");
   if (!ctx || !tasks.length) return null;
 
-  const width = innerWidth, height = innerHeight;
+  const width = innerWidth;
+  let height = innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, width < 650 ? 1 : 1.5);
   let sampleTime = 0, sampleFrames = 0;
 
@@ -51,11 +52,12 @@ export function createTour({ root, canvas, speed, autoScroll, onStatus, onFinish
   let phase = "intro", paused = false, frame = 0, current = 0, built = 0;
   let elapsed = 0, phaseTime = 0, last = 0, lastHud = -300, closed = false;
   let scroll = null, previousScroll = window.scrollY, scrollLocked = false;
+  let waitingForScroll = false;
   let pointer = { x: width * .62, y: height * .42 };
   const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - height);
 
   function emit() {
-    onStatus({ phase, paused, built, total: tasks.length, agents: agents.filter(a => a.task).length, capacity: agents.length });
+    onStatus({ phase, paused, built, total: tasks.length, agents: agents.filter(a => a.task).length, capacity: agents.length, waitingForScroll });
   }
 
   function moveScroll(target, duration, delay = 0) {
@@ -91,8 +93,8 @@ export function createTour({ root, canvas, speed, autoScroll, onStatus, onFinish
     }
   }
 
-  function claimTasks(group) {
-    const ready = group.tasks.filter(task => task.state === "pending" && (!task.parent || task.parent.state === "done"));
+  function claimTasks(available) {
+    const ready = available.filter(task => task.state === "pending" && (!task.parent || task.parent.state === "done"));
     for (const agent of agents) {
       if (agent.task || !ready.length) continue;
       const task = ready.shift();
@@ -108,48 +110,81 @@ export function createTour({ root, canvas, speed, autoScroll, onStatus, onFinish
     }
   }
 
-  function work(dt) {
-    const group = groups[current];
-    if (!group || scroll) return;
-    const pageY = window.scrollY;
-    if (!autoScroll && !group.tasks.some(task => task.rect.y < pageY + height - 100 && task.rect.y + task.rect.height > pageY + 72)) return;
-    claimTasks(group);
+  function finishTask(task) {
+    restoreLayer(task);
+    task.state = "done";
+    built++;
+  }
+
+  function releaseAgent(agent) {
+    agent.task = null;
+    agent.actionProgress = undefined;
+  }
+
+  function viewportTasks(pageY) {
+    const visible = [];
+    for (const task of tasks) {
+      if (task.state === "done") continue;
+      if (task.rect.y + task.rect.height <= pageY) finishTask(task);
+      else if (task.rect.y < pageY + height) visible.push(task);
+    }
+
     for (const agent of agents) {
-      if (!agent.task) continue;
       const task = agent.task;
+      if (!task || visible.includes(task)) continue;
+      if (task.state !== "done") {
+        restoreLayer(task);
+        concealLayer(task);
+        task.state = "pending";
+      }
+      releaseAgent(agent);
+    }
+    return visible;
+  }
+
+  function work(dt) {
+    if (scroll) return;
+    const pageY = window.scrollY;
+    const group = groups[current];
+    const available = autoScroll ? group.tasks : viewportTasks(pageY);
+    claimTasks(available);
+    for (const agent of agents) {
+      const task = agent.task;
+      if (!task) continue;
       agent.elapsed += dt;
       const { progress, complete } = advanceTask(agent, task, elapsed, pageY, width, height);
-      if (progress > 0) showLayer(task, progress);
       if (complete) {
-        restoreLayer(task);
-        task.state = "done";
-        agent.task = null;
-        agent.actionProgress = undefined;
-        built++;
+        finishTask(task);
+        releaseAgent(agent);
+      } else if (progress > 0) {
+        showLayer(task, progress);
       }
     }
-    if (group.tasks.every(task => task.state === "done")) {
-      if (current + 1 < groups.length) {
-        current++;
-        if (autoScroll) {
-          const next = groups[current];
-          const heroComplete = group.section === "home" && next.section === "projects";
-          moveScroll(next.anchor, 630, heroComplete ? 1050 : 0);
-        }
-        return;
-      }
+
+    if (built === tasks.length) {
       changePhase("gather");
+    } else if (autoScroll && group.tasks.every(task => task.state === "done")) {
+      const next = groups[++current];
+      const heroComplete = group.section === "home" && next.section === "projects";
+      moveScroll(next.anchor, 630, heroComplete ? 1050 : 0);
+    } else if (!autoScroll && !available.some(task => task.state !== "done")) {
+      waitingForScroll = true;
     }
   }
 
+  function requestTick() {
+    if (!frame && !closed && !paused && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+
   function tick(now) {
-    if (closed) return;
+    frame = 0;
+    if (closed || paused || document.hidden) return;
     try {
-      const frameTime = !last || paused || document.hidden ? 0 : now - last;
+      const frameTime = last ? now - last : 0;
       last = now;
       const dt = Math.min(frameTime, 250) * speed;
       if (!dt) {
-        frame = requestAnimationFrame(tick);
+        requestTick();
         return;
       }
       trackFrame(frameTime);
@@ -192,18 +227,43 @@ export function createTour({ root, canvas, speed, autoScroll, onStatus, onFinish
         }
         if (agent.task || phase !== "build" || scroll) drawAgent(ctx, agent, elapsed, phase === "build", width, height, dpr < 1 ? 2 : 1);
       }
-      if (elapsed > 150000) {
+      if (autoScroll && elapsed > 150000) {
         close("unavailable");
         return;
       }
-      if (now - lastHud >= 155) {
+      if (waitingForScroll || now - lastHud >= 155) {
         lastHud = now;
         emit();
       }
-      frame = requestAnimationFrame(tick);
+      if (waitingForScroll) last = 0;
+      else requestTick();
     } catch {
       close("unavailable");
     }
+  }
+
+  function setAutoScroll(next) {
+    if (next === autoScroll) return;
+    autoScroll = next;
+    waitingForScroll = false;
+    scroll = null;
+    scrollLocked = false;
+    if (next && (phase === "intro" || phase === "build")) {
+      current = groups.findIndex(group => group.tasks.some(task => task.state !== "done"));
+      const group = groups[current];
+      // Requeue any viewport tasks outside the group that auto-scroll will visit first.
+      for (const agent of agents) {
+        if (!agent.task || group.tasks.includes(agent.task)) continue;
+        restoreLayer(agent.task);
+        concealLayer(agent.task);
+        agent.task.state = "pending";
+        releaseAgent(agent);
+      }
+      moveScroll(group.anchor, 630);
+    }
+    onAutoScrollChange(next);
+    emit();
+    requestTick();
   }
 
   const events = new AbortController();
@@ -211,26 +271,45 @@ export function createTour({ root, canvas, speed, autoScroll, onStatus, onFinish
   const passive = { passive: true, signal: events.signal };
   const onPageInput = (event) => {
     if (event.target instanceof Element && !event.target.closest(".swarm-hud")) {
-      if (event.pointerType === "touch" && !autoScroll) return;
+      if (event.pointerType === "touch") return;
       close("interrupted");
     }
   };
   window.addEventListener("pointerdown", onPageInput, capture);
   window.addEventListener("focusin", onPageInput, capture);
-  window.addEventListener("resize", () => close("interrupted"), passive);
-  document.addEventListener("visibilitychange", () => { last = 0; }, passive);
-  const interruptScroll = () => { if (autoScroll) close("interrupted"); };
+  window.addEventListener("resize", () => {
+    if (innerWidth !== width || !matchMedia("(pointer: coarse)").matches) {
+      close("interrupted");
+      return;
+    }
+    if (height === innerHeight) return;
+    height = innerHeight;
+    sizeCanvas();
+    waitingForScroll = false;
+    requestTick();
+  }, passive);
+  document.addEventListener("visibilitychange", () => {
+    last = 0;
+    if (!waitingForScroll) requestTick();
+  }, passive);
+  const interruptScroll = (event) => {
+    if (!event.ctrlKey && !event.target.closest?.(".swarm-hud")) setAutoScroll(false);
+  };
   window.addEventListener("wheel", interruptScroll, passive);
   window.addEventListener("touchmove", interruptScroll, passive);
   window.addEventListener("scroll", () => {
-    if (!scrollLocked && Math.abs(window.scrollY - previousScroll) > 4 && autoScroll) close("interrupted");
+    if (!scrollLocked && Math.abs(window.scrollY - previousScroll) > 4) setAutoScroll(false);
+    if (waitingForScroll) {
+      waitingForScroll = false;
+      requestTick();
+    }
   }, passive);
   window.addEventListener("pointermove", (event) => {
     pointer = { x: event.clientX, y: event.clientY };
   }, passive);
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") close("skip");
-    else if (autoScroll && ["PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"].includes(event.key) && !event.target.closest?.(".swarm-hud")) close("interrupted");
+    else if (["PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"].includes(event.key)) interruptScroll(event);
   }, capture);
 
   sizeCanvas();
@@ -238,7 +317,7 @@ export function createTour({ root, canvas, speed, autoScroll, onStatus, onFinish
   root.setAttribute("data-swarm-active", "");
   if (autoScroll) moveScroll(groups[0].anchor, Math.abs(window.scrollY - groups[0].anchor) > 20 ? 620 : 1);
   emit();
-  frame = requestAnimationFrame(tick);
+  requestTick();
 
   return {
     stop: close,
@@ -247,13 +326,8 @@ export function createTour({ root, canvas, speed, autoScroll, onStatus, onFinish
       paused = next;
       last = 0;
       emit();
+      if (!waitingForScroll) requestTick();
     },
-    setAutoScroll(next) {
-      autoScroll = next;
-      if (!autoScroll) {
-        scroll = null;
-        scrollLocked = false;
-      } else if (phase === "build") moveScroll(groups[current].anchor, 630);
-    },
+    setAutoScroll,
   };
 }

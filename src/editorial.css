@@ -113,7 +113,8 @@ html.dark {
 .editorial .read-progress { pointer-events: none; }
 
 .editorial:has(main[data-swarm-active]) .site-header { backdrop-filter: none; background: var(--bg); }
-[data-swarm-state="waiting"] { opacity: 0 !important; }
+[data-swarm-preparing] [data-swarm], [data-swarm-state="waiting"] { opacity: 0 !important; }
+:is([data-swarm-preparing], [data-swarm-active]) .editorial-tour-button { visibility: hidden; }
 [data-swarm-state="building"] { opacity: 1; clip-path: inset(0 var(--swarm-reveal, 100%) 0 0); }
 [data-swarm="image"][data-swarm-state="building"] {
   clip-path: inset(0 var(--swarm-reveal, 100%) var(--swarm-reveal, 100%) 0);

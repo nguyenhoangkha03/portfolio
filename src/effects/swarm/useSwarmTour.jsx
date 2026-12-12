@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const initial = { phase: "preparing", paused: false, built: 0, total: 0, agents: 0, capacity: 0 };
 const phaseText = {
@@ -9,20 +9,32 @@ const phaseText = {
 export function useSwarmTour(reducedMotion, language) {
   const root = useRef(null), canvas = useRef(null), replay = useRef(null);
   const instance = useRef(null), stopCurrent = useRef(null), armed = useRef(0);
+  const entryChecked = useRef(false), focusOnStart = useRef(false);
   const vi = language === "vi";
   const enabled = !reducedMotion && new URLSearchParams(location.search).get("swarm") !== "off";
   const [status, setStatus] = useState(null);
-  const [speed, setSpeed] = useState(1), [autoScroll, setAutoScroll] = useState(true);
+  const [speed, setSpeed] = useState(1), [autoScroll, setAutoScroll] = useState(false);
   const [hasRun, setHasRun] = useState(false);
   const options = useRef({ speed, autoScroll });
   const [ticket, setTicket] = useState(0);
 
-  function start() {
+  const launch = useCallback((focusControls) => {
     if (!enabled || armed.current) return;
+    focusOnStart.current = focusControls;
     armed.current = ++session;
     setStatus(initial);
     setHasRun(true);
     setTicket(armed.current);
+  }, [enabled]);
+
+  useLayoutEffect(() => {
+    if (entryChecked.current) return;
+    entryChecked.current = true;
+    if (!location.hash || location.hash === "#home") launch(false);
+  }, [launch]);
+
+  function start() {
+    launch(true);
   }
 
   function stop() {
@@ -57,6 +69,7 @@ export function useSwarmTour(reducedMotion, language) {
     stopCurrent.current = stopTour;
     const escape = (event) => { if (!tour && event.key === "Escape") finish(); };
     const interrupt = (event) => {
+      if (event.pointerType === "touch" && !options.current.autoScroll) return;
       if (!tour && event.target instanceof Element && !event.target.closest(".swarm-hud")) finish();
     };
     window.addEventListener("keydown", escape, { signal: abort.signal });
@@ -66,10 +79,20 @@ export function useSwarmTour(reducedMotion, language) {
       if (abort.signal.aborted) return;
       await loadTourResources(root.current, abort.signal);
       if (abort.signal.aborted || !canvas.current) return;
-      tour = createTour({ root: root.current, canvas: canvas.current, ...options.current, onStatus: setStatus, onFinish: finish });
+      tour = createTour({
+        root: root.current,
+        canvas: canvas.current,
+        ...options.current,
+        onStatus: setStatus,
+        onFinish: finish,
+        onAutoScrollChange(next) {
+          options.current.autoScroll = next;
+          setAutoScroll(next);
+        },
+      });
       instance.current = tour;
       if (!tour) finish();
-      else if (document.activeElement?.matches(".editorial-tour-button, body")) {
+      else if (focusOnStart.current && document.activeElement?.matches(".editorial-tour-button, body")) {
         document.querySelector(".swarm-live")?.focus({ preventScroll: true });
       }
     }).catch(finish);
@@ -85,7 +108,9 @@ export function useSwarmTour(reducedMotion, language) {
           <span style={{ width: `${status.total ? status.built / status.total * 100 : 0}%` }} />
         </div>
         <div className="swarm-info">
-          <span className="swarm-status" role="status">{phaseText[vi ? "vi" : "en"][status.phase]}</span>
+          <span className="swarm-status" role="status">{status.waitingForScroll && !status.paused
+            ? (vi ? "Cuộn để dựng phần tiếp theo" : "Scroll to build the next section")
+            : phaseText[vi ? "vi" : "en"][status.phase]}</span>
           <span className="mono swarm-count">{status.built}/{status.total} <span>{vi ? "lớp" : "layers"}</span> · {status.agents}/{status.capacity} <span>cursor</span></span>
         </div>
         <div className="swarm-actions">
@@ -100,9 +125,12 @@ export function useSwarmTour(reducedMotion, language) {
             </select>
           </label>
           <button type="button" aria-pressed={autoScroll} onClick={() => {
-            options.current.autoScroll = !autoScroll;
-            setAutoScroll(!autoScroll);
-            instance.current?.setAutoScroll(!autoScroll);
+            const next = !autoScroll;
+            if (instance.current) instance.current.setAutoScroll(next);
+            else {
+              options.current.autoScroll = next;
+              setAutoScroll(next);
+            }
           }}>{vi ? "Tự cuộn" : "Auto-scroll"}</button>
           <button type="button" disabled={status.phase === "preparing"} onClick={() => instance.current?.setPaused(!status.paused)}>
             {status.paused ? (vi ? "Tiếp tục" : "Resume") : (vi ? "Tạm dừng" : "Pause")}
@@ -114,7 +142,7 @@ export function useSwarmTour(reducedMotion, language) {
   ) : enabled && hasRun ? (
     <button type="button" className="swarm-replay" ref={replay} onClick={start}>{vi ? "Phát lại Swarm" : "Replay Swarm"}</button>
   ) : null;
-  return { enabled, root, start, controls };
+  return { enabled, root, start, controls, preparing: hasActiveTour && status.phase === "preparing" };
 }
 
 let session = 0;

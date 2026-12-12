@@ -4,12 +4,14 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-evidence = Path(__file__).parent
+evidence = Path(os.getenv("PORTFOLIO_QA_EVIDENCE_DIR", Path(__file__).parent))
+evidence.mkdir(parents=True, exist_ok=True)
 url = os.getenv("PORTFOLIO_QA_URL", "http://127.0.0.1:5188/")
+live_url = url + "?swarm=off"
 report = {"url": url}
 hud_selector = ".swarm-hud"
 active_selector = "[data-swarm-active]"
-effects_selector = ".swarm-canvas,[data-swarm-state],[style*='--swarm-reveal'],[style*='--swarm-media']"
+effects_selector = "[data-swarm-preparing],.swarm-canvas,[data-swarm-state],[style*='--swarm-reveal'],[style*='--swarm-media']"
 
 
 def assert_live(page):
@@ -38,7 +40,7 @@ def pause_when_building(page, selector, min_media=0):
 
 
 def open_studio(page):
-    page.goto(url)
+    page.goto(url + "#studio")
     page.locator("#studio > button").click()
 
 
@@ -82,7 +84,7 @@ with sync_playwright() as playwright:
     report["browser"] = browser.version
     for width, height in [(1920, 1080), (1440, 900), (1280, 720), (768, 1024), (390, 844), (320, 568)]:
         page = browser.new_page(viewport={"width": width, "height": height}, locale="vi")
-        page.goto(url, wait_until="networkidle")
+        page.goto(live_url, wait_until="networkidle")
         page.locator("h1").wait_for()
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), width
         assert not page.locator(".spatial-canvas").count()
@@ -97,7 +99,7 @@ with sync_playwright() as playwright:
     page = browser.new_page(viewport={"width": 1440, "height": 900}, locale="en")
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
-    page.goto(url)
+    page.goto(live_url)
     for i, count in enumerate([9, 5, 1, 3]):
         page.locator(".archive-filters button").nth(i).click()
         assert page.locator(".archive-card").count() == count
@@ -119,7 +121,7 @@ with sync_playwright() as playwright:
     page.locator(".theme-button").click()
     assert not errors, errors
     report["live"] = "filters 9/5/1/3, dialog Esc, form validation, mocked EmailJS 200/503, CV, language, theme"
-    page.goto(url, wait_until="networkidle")
+    page.goto(url + "#main-content", wait_until="networkidle")
     page.evaluate("""window.swarmLog=[];new MutationObserver(()=>{
       const hud=document.querySelector('.swarm-hud'), bar=hud?.querySelector('[role=progressbar]');
       if(bar)swarmLog.push([hud.dataset.phase,+bar.getAttribute('aria-valuenow'),+bar.getAttribute('aria-valuemax'),scrollY]);
@@ -128,6 +130,7 @@ with sync_playwright() as playwright:
     pause_when_building(page, "#home [data-swarm='image'][data-swarm-state='building']", min_media=55)
     page.locator(".editorial-tour-button").click()
     hud = page.locator(hud_selector)
+    hud.get_by_role("button", name="Auto-scroll").click()
     hud.get_by_role("button", name="Resume").wait_for()
     page.screenshot(path=evidence / "after-swarm-hero.jpg", quality=90)
     before = hud.get_by_role("progressbar").get_attribute("aria-valuenow")
@@ -179,35 +182,49 @@ with sync_playwright() as playwright:
     page.locator(".swarm-replay").wait_for()
     report["runtime_reduced_motion"] = True
 
-    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
-    page.locator(".swarm-replay").click()
+    page.goto(url + "?mode-test=scroll")
     page.locator(active_selector).wait_for(state="attached")
+    assert_focused(page, "body")
     auto = hud.get_by_role("button", name="Auto-scroll")
-    auto.click()
     assert auto.get_attribute("aria-pressed") == "false"
-    page.wait_for_function("""() => {
-      const built = +document.querySelector('.swarm-progress')?.getAttribute('aria-valuenow');
-      const waiting = document.querySelector('[data-swarm-state=waiting]');
-      return built > 0 && waiting?.getBoundingClientRect().top >= innerHeight - 100 &&
-        !document.querySelector('[data-swarm-state=building]');
-    }""")
+    hud.get_by_text("Scroll to build the next section").wait_for()
     assert page.evaluate("scrollY") == 0
     first_count = int(hud.get_by_role("progressbar").get_attribute("aria-valuenow"))
-    scroll_target = page.locator("[data-swarm-state=waiting]").first.evaluate(
-        "(layer) => Math.round(layer.getBoundingClientRect().top - 120)"
+    gallery_scroll = page.locator(".archive-image").first.evaluate(
+        "(layer) => Math.round(layer.getBoundingClientRect().top + scrollY - 200)"
     )
     page.mouse.move(640, 350)
-    page.mouse.wheel(0, scroll_target)
-    page.wait_for_function("(target) => Math.abs(scrollY - target) <= 2", arg=scroll_target)
-    page.locator(active_selector).wait_for(state="attached")
+    page.mouse.wheel(0, gallery_scroll)
+    page.wait_for_function("(target) => Math.abs(scrollY - target) <= 2", arg=gallery_scroll)
+    page.locator(".archive-image[data-swarm-state=building]").first.wait_for(state="attached")
     page.wait_for_function(
         "(count) => +document.querySelector('.swarm-progress')?.getAttribute('aria-valuenow') > count",
         arg=first_count,
     )
-    assert abs(page.evaluate("scrollY") - scroll_target) <= 2
+    assert abs(page.evaluate("scrollY") - gallery_scroll) <= 2
+    page.keyboard.press("End")
+    page.locator("#studio [data-swarm-state=building]").first.wait_for(state="attached")
+    page.locator(".swarm-replay").wait_for()
+    assert_live(page)
+    assert page.evaluate("Math.abs(scrollY + innerHeight - document.documentElement.scrollHeight) < 2")
+    page.reload()
+    page.locator(active_selector).wait_for(state="attached")
+    page.get_by_role("button", name="Go Live").click()
+    assert_live(page)
+    report["manual_scroll"] = "starts on entry and reload without moving focus or auto-scrolling; wheel builds Gallery; End restores skipped content and builds Studio at the bottom"
+
+    page.goto(url + "?mode-test=interruption")
+    page.locator(active_selector).wait_for(state="attached")
+    auto.click()
+    assert auto.get_attribute("aria-pressed") == "true"
+    page.mouse.move(640, 350)
+    page.mouse.wheel(0, gallery_scroll)
+    page.wait_for_function("scrollY > 600")
+    assert auto.get_attribute("aria-pressed") == "false"
+    assert page.locator(active_selector).count() == 1
     page.keyboard.press("Escape")
     assert_live(page)
-    report["manual_scroll"] = "no automatic scrolling; wheel reveals the next visible group"
+    report["scroll_handoff"] = "wheel switches auto-scroll back to manual without closing Swarm"
     assert not errors, errors
     page.close()
     for version, opts in [("motion", {"reduced_motion": "reduce"}), ("no_js", {"java_script_enabled": False}), ("off", {})]:
@@ -223,7 +240,7 @@ with sync_playwright() as playwright:
     mobile = browser.new_page(
         viewport={"width": 390, "height": 844}, locale="vi", has_touch=True, is_mobile=True, device_scale_factor=2,
     )
-    mobile.goto(url)
+    mobile.goto(live_url)
     trigger = mobile.locator(".mobile-menu-trigger")
     trigger.focus()
     mobile.keyboard.press("Enter")
@@ -242,11 +259,19 @@ with sync_playwright() as playwright:
     menu.locator('a[href="#projects"]').tap()
     mobile.wait_for_function("location.hash === '#projects' && scrollY > 500")
     assert not mobile.locator("#main-content").evaluate("(main) => main.inert")
-    mobile.locator(".brand").first.tap()
-    mobile.locator(".editorial-tour-button").tap()
+    mobile.goto(url)
     mobile.locator(active_selector).wait_for(state="attached")
     mobile.locator(".swarm-hud[data-phase=build]").wait_for()
     assert mobile.locator(".swarm-count").inner_text().split("/")[-1].strip() == "5 cursor"
+    touch = mobile.context.new_cdp_session(mobile)
+    for event_type, y in [("touchStart", 570), ("touchMove", 460), ("touchMove", 240), ("touchMove", 110), ("touchEnd", 0)]:
+        touch.send("Input.dispatchTouchEvent", {
+            "type": event_type, "touchPoints": [] if event_type == "touchEnd" else [{"x": 180, "y": y}],
+        })
+    mobile.wait_for_function("scrollY > 150")
+    mobile.set_viewport_size({"width": 390, "height": 780})
+    mobile.wait_for_function("innerHeight === 780")
+    assert mobile.locator(active_selector).count() == 1
     mobile.screenshot(path=evidence / "after-swarm-mobile.jpg", quality=89)
     mobile.locator(".swarm-live").tap()
     assert_live(mobile)
@@ -283,7 +308,6 @@ with sync_playwright() as playwright:
       };
     """)
     fallback.goto(url)
-    fallback.locator(".editorial-tour-button").click()
     fallback.locator(".swarm-replay").wait_for()
     assert_live(fallback)
     fallback.locator("#home h1").wait_for()
@@ -297,7 +321,6 @@ with sync_playwright() as playwright:
       };
     """)
     slow.goto(url)
-    slow.locator(".editorial-tour-button").click()
     slow.locator(".swarm-hud[data-phase=preparing] .swarm-live").click()
     assert_live(slow)
     slow.locator(".swarm-replay").click()
@@ -311,6 +334,7 @@ with sync_playwright() as playwright:
     for section in ("projects", "contact", "studio"):
         deep_link.goto(url + "?direct=" + section + "#" + section)
         deep_link.wait_for_function("scrollY > 100")
+        assert_live(deep_link)
         assert deep_link.locator(f"#{section}").evaluate(
             "(section) => Math.abs(section.getBoundingClientRect().top) < innerHeight / 2"
         )
@@ -321,7 +345,7 @@ with sync_playwright() as playwright:
         "width": 720, "height": 450, "deviceScaleFactor": 2, "mobile": False,
         "screenWidth": 1440, "screenHeight": 900,
     })
-    deep_link.goto(url)
+    deep_link.goto(live_url)
     assert deep_link.evaluate("document.documentElement.scrollWidth === innerWidth")
     deep_link.locator(".mobile-menu-trigger").wait_for()
     deep_link.close()

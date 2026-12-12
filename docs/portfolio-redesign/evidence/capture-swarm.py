@@ -59,10 +59,11 @@ TRACE = """
 
 
 def start(page, url, speed):
-    page.goto(url, wait_until="networkidle")
+    page.goto(url.split("#", 1)[0] + "#main-content", wait_until="networkidle")
     page.evaluate(TRACE)
     page.locator(".editorial-tour-button").click()
     hud = page.locator(".swarm-hud")
+    hud.get_by_role("button", name="Auto-scroll").click()
     if speed != 1:
         hud.locator("select").select_option(str(speed))
     page.wait_for_function("window.tourTrace.start !== undefined")
